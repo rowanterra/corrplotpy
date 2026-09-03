@@ -4,7 +4,7 @@ The document follows the corrplot vignette, "An Introduction to corrplot
 Package": the same sections, examples, and page format. The
 page format is prettydoc's cayman theme, the theme the vignette is built
 with, so the stylesheet here is that theme's stylesheet. The colors, the text
-font and the header image are different; ``THIRD_PARTY_NOTICES.md`` holds
+font and the header image are different; ``THIRD_PARTY_NOTICES.md`` has
 the notices for the stylesheet.
 
 The code for each example is in ``compare/vignette.py`` and the text is in
@@ -148,24 +148,13 @@ recorded agreement.
 
 ## Install
 
-From the repository, until the first PyPI release and for the development
-version afterward:
-
-```
-pip install git+https://github.com/rowanterra/corrplotpy.git
-```
-
-After the first PyPI release:
-
 ```
 pip install corrplotpy
 ```
 
-Or from a clone:
-
-```
-pip install -e .
-```
+The development version installs from the repository with
+`pip install git+https://github.com/rowanterra/corrplotpy.git`, and a clone
+installs with `pip install -e .`.
 
 Dependencies: numpy 1.24 or later, scipy 1.10 or later, pandas 2.0 or later, and
 matplotlib 3.7 or later; CI tests those floors and the current releases.
@@ -385,10 +374,10 @@ version (a test checks that `docs/tests_parity.json` was written by the
 released version). Then run `python compare/make_docs.py` and publish a
 GitHub release tagged `vX.Y.Z`. The `publish` workflow runs the checks in
 [docs/checks.md](docs/checks.md), builds the wheel and the sdist, and
-uploads them to PyPI through trusted publishing, so the repository holds no
-token. The sdist holds the package and the tests but not `docs/` or
+uploads them to PyPI through trusted publishing, so no token is stored in
+the repository. The sdist contains the package and the tests but not `docs/` or
 `compare/`, so the tests that read the comparison assets skip there.
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) holds the notices for the
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) has the notices for the
 stylesheet of the comparison document.
 
 ## Citation
@@ -407,7 +396,7 @@ https://github.com/rowanterra/corrplotpy
 }
 ```
 
-`CITATION.cff` holds the same citation in the format GitHub reads. Please
+`CITATION.cff` has the same citation in the format GitHub reads. Please
 also cite Wei and Simko (2024) for the R package where applicable.
 
 ## License and credit
@@ -432,26 +421,44 @@ Claude (Anthropic, 2026a, 2026b), in sessions configured as Opus 5 and Fable
 
 ## References
 
-The works this file cites. [docs/comparison.html](docs/comparison.html) and
-[docs/citation_audit.xlsx](docs/citation_audit.xlsx) hold the full list.
-
 %s
 """ % (func_rows, SETUP_PY, SETUP_R, n_chunks(), highlights,
        ref_items)).replace("__VERSION__", __version__)
-    # The reference list holds the works the text above cites, found by
-    # the first author's surname and the year of each marker.
-    cited = []
-    for r in REFERENCES:
-        surname = re.split(r"[,&]", r["marker"])[0].strip().split(" et al")[0]
-        found = re.search(r"\d{4}[ab]?", r["marker"])
-        year = found.group(0) if found else ""
-        if re.search(re.escape(surname) + r"[^.]{0,40}?" + re.escape(year), text):
-            cited.append(r)
+    # The reference list is the same list as the comparison document's:
+    # every work the package and the documentation rest on.
     text = text.replace("__REF_ITEMS__", "\n".join(
-        "- %s" % r["apa"] for r in sorted(cited, key=lambda r: r["apa"])))
+        "- %s" % r["apa"] for r in sorted(REFERENCES, key=lambda r: r["apa"])))
     for key, value in evidence().items():
         text = text.replace("__%s__" % key.upper(), str(value))
-    return text
+    return absolute_links(text)
+
+
+REPO = "https://github.com/rowanterra/corrplotpy"
+RAW = "https://raw.githubusercontent.com/rowanterra/corrplotpy/main"
+PAGES = "https://rowanterra.com/corrplotpy"
+
+
+def absolute_links(text: str) -> str:
+    """Point every relative link of the README at the repository on GitHub.
+
+    PyPI shows the README as the project description and cannot resolve
+    a relative path, so images use the raw file URL and other files the
+    repository page; the same links work on GitHub.
+    """
+    def image(m):
+        return "![%s](%s/%s)" % (m.group(1), RAW, m.group(2))
+
+    def link(m):
+        path = m.group(2)
+        if path == "docs/comparison.html":
+            # the rendered page, served by GitHub Pages from docs/
+            return "[%s](%s)" % (m.group(1), PAGES + "/comparison.html")
+        return "[%s](%s/blob/main/%s)" % (m.group(1), REPO, path)
+
+    text = re.sub(r"!\[([^\]]*)\]\((?!https?://|#)([^)\s]+)\)", image, text)
+    text = re.sub(r"(?<!!)\[([^\]]*)\]\((?!https?://|#)([^)\s]+)\)", link, text)
+    # the license badge is an image link inside a link
+    return text.replace("](LICENSE)", "](%s/blob/main/LICENSE)" % REPO)
 
 
 # ----------------------------------------------------------------------

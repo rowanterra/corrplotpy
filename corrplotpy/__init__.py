@@ -35,7 +35,7 @@ from .plotmath import plotmath_to_mathtext
 from .rect import corrRect, corrRect_hclust
 from .result import CorrplotResult
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 __corrplot_version__ = "0.95"
 
 __all__ = [

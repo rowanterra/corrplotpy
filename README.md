@@ -1,8 +1,8 @@
-# corrplotpy 1.0.1
+# corrplotpy 1.0.2
 
 [![PyPI version](https://img.shields.io/pypi/v/corrplotpy.svg)](https://pypi.org/project/corrplotpy/)
 [![tests](https://github.com/rowanterra/corrplotpy/actions/workflows/tests.yml/badge.svg)](https://github.com/rowanterra/corrplotpy/actions/workflows/tests.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-forestgreen.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-forestgreen.svg)](https://github.com/rowanterra/corrplotpy/blob/main/LICENSE)
 ![Python 3.10 to 3.14](https://img.shields.io/badge/python-3.10%20to%203.14-forestgreen.svg)
 
 `corrplotpy` is a Python port of the R package
@@ -11,7 +11,7 @@
 `corrplot`, with the same argument names and defaults, and output that agrees
 with R within the tolerances the Verification section reports. The one change
 in syntax is that a dot in an R argument name is replaced with an underscore
-in the Python implementation. [The comparison document](docs/comparison.html)
+in the Python implementation. [The comparison document](https://rowanterra.com/corrplotpy/comparison.html)
 has a style builder that writes the Python code or the R code for a plot and
 shows every example of the `corrplot` vignette in Python and in R.
 
@@ -27,7 +27,7 @@ follows the R argument list or reports agreement with R output, so switching
 an analysis pipeline from R to Python has required writing the plot again,
 and the new plot did not have the same formatting.
 
-Every example in [the comparison document](docs/comparison.html) was run in
+Every example in [the comparison document](https://rowanterra.com/corrplotpy/comparison.html) was run in
 both languages at the same figure size, 7 by 7 inches at 100 dpi with a 12
 point font. The comparison script placed the two plots side by side, added
 the labels and the divider, and reduced the combined PNG to a 192-color
@@ -37,24 +37,13 @@ recorded agreement.
 
 ## Install
 
-From the repository, until the first PyPI release and for the development
-version afterward:
-
-```
-pip install git+https://github.com/rowanterra/corrplotpy.git
-```
-
-After the first PyPI release:
-
 ```
 pip install corrplotpy
 ```
 
-Or from a clone:
-
-```
-pip install -e .
-```
+The development version installs from the repository with
+`pip install git+https://github.com/rowanterra/corrplotpy.git`, and a clone
+installs with `pip install -e .`.
 
 Dependencies: numpy 1.24 or later, scipy 1.10 or later, pandas 2.0 or later, and
 matplotlib 3.7 or later; CI tests those floors and the current releases.
@@ -95,7 +84,7 @@ public function of the R package, together with Python-specific helpers
 
 `compare/check_api.py` reads the R argument list with `formals()` and compares
 it with the Python signatures. The full table is in
-[docs/api_mapping.md](docs/api_mapping.md).
+[docs/api_mapping.md](https://github.com/rowanterra/corrplotpy/blob/main/docs/api_mapping.md).
 
 ## Quick start
 
@@ -137,7 +126,7 @@ the raw matplotlib call underneath.
 
 ## Documentation
 
-[docs/comparison.html](docs/comparison.html) has two tabs. The first tab
+[docs/comparison.html](https://rowanterra.com/corrplotpy/comparison.html) has two tabs. The first tab
 shows how to use `corrplotpy`. A style builder writes the code for a plot (the
 controls set the parameters, the preview shows the result, and the page writes
 the Python code or the R code for that plot), and an anatomy figure numbers
@@ -148,13 +137,13 @@ vignette (Wei & Simko, 2024a), [An Introduction to corrplot
 Package](https://cran.r-project.org/web/packages/corrplot/vignettes/corrplot-intro.html).
 A vignette is the long-form documentation that an R package contains.
 
-[docs/citation_audit.xlsx](docs/citation_audit.xlsx) has one row for each
+[docs/citation_audit.xlsx](https://github.com/rowanterra/corrplotpy/blob/main/docs/citation_audit.xlsx) has one row for each
 reference in the document: the sentence that cites it, the full reference,
 the source consulted, a quote from it, and the verification status.
 
 ## Examples
 
-Six of the 40 pairs from [the comparison document](docs/comparison.html),
+Six of the 40 pairs from [the comparison document](https://rowanterra.com/corrplotpy/comparison.html),
 which follows the corrplot vignette section by section. corrplotpy drew the
 left figure and R drew the right figure.
 
@@ -177,7 +166,7 @@ corrplot(M) # by default, method = 'circle'
 </td></tr>
 </table>
 
-![The default symbol](docs/vig/i03.png)
+![The default symbol](https://raw.githubusercontent.com/rowanterra/corrplotpy/main/docs/vig/i03.png)
 
 ### Ellipses, upper triangle, AOE sequence
 
@@ -198,7 +187,7 @@ corrplot(M, method = 'ellipse', order = 'AOE', type = 'upper')
 </td></tr>
 </table>
 
-![Ellipses, upper triangle, AOE sequence](docs/vig/i07.png)
+![Ellipses, upper triangle, AOE sequence](https://raw.githubusercontent.com/rowanterra/corrplotpy/main/docs/vig/i07.png)
 
 ### A different symbol in each half
 
@@ -219,7 +208,7 @@ corrplot.mixed(M, lower = 'shade', upper = 'pie', order = 'hclust')
 </td></tr>
 </table>
 
-![A different symbol in each half](docs/vig/i09.png)
+![A different symbol in each half](https://raw.githubusercontent.com/rowanterra/corrplotpy/main/docs/vig/i09.png)
 
 ### Hierarchical sequence with cluster rectangles
 
@@ -240,7 +229,7 @@ corrplot(M, order = 'hclust', addrect = 2)
 </td></tr>
 </table>
 
-![Hierarchical sequence with cluster rectangles](docs/vig/r01.png)
+![Hierarchical sequence with cluster rectangles](https://raw.githubusercontent.com/rowanterra/corrplotpy/main/docs/vig/r01.png)
 
 ### Stars at three significance levels
 
@@ -269,7 +258,7 @@ corrplot(M, p.mat = testRes$p, method = 'color', diag = FALSE,
 </td></tr>
 </table>
 
-![Stars at three significance levels](docs/vig/v06.png)
+![Stars at three significance levels](https://raw.githubusercontent.com/rowanterra/corrplotpy/main/docs/vig/v06.png)
 
 ### A matrix that is not a correlation matrix, with plotmath labels
 
@@ -304,7 +293,7 @@ corrplot(10*abs(M2), is.corr = FALSE, col.lim = c(0, 10), tl.cex = 1.5)
 </td></tr>
 </table>
 
-![A matrix that is not a correlation matrix, with plotmath labels](docs/vig/n07.png)
+![A matrix that is not a correlation matrix, with plotmath labels](https://raw.githubusercontent.com/rowanterra/corrplotpy/main/docs/vig/n07.png)
 
 
 ## Verification
@@ -437,17 +426,17 @@ comparison scripts with R so that the recorded evidence names the new
 version (a test checks that `docs/tests_parity.json` was written by the
 released version). Then run `python compare/make_docs.py` and publish a
 GitHub release tagged `vX.Y.Z`. The `publish` workflow runs the checks in
-[docs/checks.md](docs/checks.md), builds the wheel and the sdist, and
-uploads them to PyPI through trusted publishing, so the repository holds no
-token. The sdist holds the package and the tests but not `docs/` or
+[docs/checks.md](https://github.com/rowanterra/corrplotpy/blob/main/docs/checks.md), builds the wheel and the sdist, and
+uploads them to PyPI through trusted publishing, so no token is stored in
+the repository. The sdist contains the package and the tests but not `docs/` or
 `compare/`, so the tests that read the comparison assets skip there.
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) holds the notices for the
+[THIRD_PARTY_NOTICES.md](https://github.com/rowanterra/corrplotpy/blob/main/THIRD_PARTY_NOTICES.md) has the notices for the
 stylesheet of the comparison document.
 
 ## Citation
 
 Terra, R. R. (2026). corrplotpy: Visualization of a correlation matrix in
-Python with a style builder (Version 1.0.1) [Computer software].
+Python with a style builder (Version 1.0.2) [Computer software].
 https://github.com/rowanterra/corrplotpy
 
 ```bibtex
@@ -455,12 +444,12 @@ https://github.com/rowanterra/corrplotpy
   title  = {corrplotpy: Visualization of a Correlation Matrix in Python with a Style Builder},
   author = {Rowan R. Terra},
   year   = {2026},
-  note   = {Version 1.0.1},
+  note   = {Version 1.0.2},
   url    = {https://github.com/rowanterra/corrplotpy}
 }
 ```
 
-`CITATION.cff` holds the same citation in the format GitHub reads. Please
+`CITATION.cff` has the same citation in the format GitHub reads. Please
 also cite Wei and Simko (2024) for the R package where applicable.
 
 ## License and credit
@@ -485,17 +474,28 @@ Claude (Anthropic, 2026a, 2026b), in sessions configured as Opus 5 and Fable
 
 ## References
 
-The works this file cites. [docs/comparison.html](docs/comparison.html) and
-[docs/citation_audit.xlsx](docs/citation_audit.xlsx) hold the full list.
-
+- Anderson, E., Bai, Z., Bischof, C., Blackford, S., Demmel, J., Dongarra, J., Du Croz, J., Greenbaum, A., Hammarling, S., McKenney, A., & Sorensen, D. (1999). LAPACK users' guide (3rd ed.). Society for Industrial and Applied Mathematics. https://netlib.org/lapack/lug/lapack_lug.html
 - Anthropic. (2026a). Claude Fable 5.1 [Large language model]. https://www.anthropic.com/claude-fable-and-mythos-5-1
 - Anthropic. (2026b). Claude Opus 5 [Large language model]. https://www.anthropic.com/news/claude-opus-5
+- Bar-Joseph, Z., Gifford, D. K., & Jaakkola, T. S. (2001). Fast optimal leaf ordering for hierarchical clustering. Bioinformatics, 17(Suppl. 1), S22-S29. https://doi.org/10.1093/bioinformatics/17.suppl_1.S22
 - Best, D. J., & Roberts, D. E. (1975). Algorithm AS 89: The upper tail probabilities of Spearman's rho. Journal of the Royal Statistical Society. Series C (Applied Statistics), 24(3), 377-379. https://doi.org/10.2307/2347111
 - Cokelaer, T. (2021). biokit: Set of tools related to bioinformatics (Version 0.5.0) [Computer software]. https://github.com/biokit/biokit
 - Forsyth, R. (1990). Zoo [Data set]. UCI Machine Learning Repository. https://doi.org/10.24432/C5R59V
 - Friendly, M. (2002). Corrgrams: Exploratory displays for correlation matrices. The American Statistician, 56(4), 316-324. https://doi.org/10.1198/000313002533
+- Hahsler, M., Hornik, K., & Buchta, C. (2008). Getting things in order: An introduction to the R package seriation. Journal of Statistical Software, 25(3), 1-34. https://doi.org/10.18637/jss.v025.i03
+- Harris, C. R., Millman, K. J., van der Walt, S. J., Gommers, R., Virtanen, P., Cournapeau, D., Wieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., van Kerkwijk, M. H., Brett, M., Haldane, A., del Rio, J. F., Wiebe, M., Peterson, P., ... Oliphant, T. E. (2020). Array programming with NumPy. Nature, 585(7825), 357-362. https://doi.org/10.1038/s41586-020-2649-2
+- Harrower, M., & Brewer, C. A. (2003). ColorBrewer.org: An online tool for selecting colour schemes for maps. The Cartographic Journal, 40(1), 27-37. https://doi.org/10.1179/000870403235002042
 - Henderson, H. V., & Velleman, P. F. (1981). Building multiple regression models interactively. Biometrics, 37, 391-411.
+- Hollander, M., & Wolfe, D. A. (1973). Nonparametric statistical methods. John Wiley & Sons.
+- Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. Computing in Science & Engineering, 9(3), 90-95. https://doi.org/10.1109/MCSE.2007.55
+- Kendall, M. G. (1938). A new measure of rank correlation. Biometrika, 30(1-2), 81-93. https://doi.org/10.1093/biomet/30.1-2.81
 - Louridas, P. (2013). corrplot: Create a correlation plot, as in the corrplot R package [Computer software]. https://github.com/louridas/corrplot
+- McKinney, W. (2010). Data structures for statistical computing in Python. In S. van der Walt & J. Millman (Eds.), Proceedings of the 9th Python in Science Conference (pp. 56-61). https://doi.org/10.25080/Majora-92bf1922-00a
 - Murdoch, D. J., & Chow, E. D. (1996). A graphical display of large correlation matrices. The American Statistician, 50(2), 178-180. https://doi.org/10.1080/00031305.1996.10474371
+- Murtagh, F., & Legendre, P. (2014). Ward's hierarchical agglomerative clustering method: Which algorithms implement Ward's criterion? Journal of Classification, 31(3), 274-295. https://doi.org/10.1007/s00357-014-9161-z
+- Nuñez, J. R., Anderton, C. R., & Renslow, R. S. (2018). Optimizing colormaps with consideration for color vision deficiency to enable accurate interpretation of scientific data. PLOS ONE, 13(7), Article e0199239. https://doi.org/10.1371/journal.pone.0199239
+- Qiu, Y. (2021). prettydoc: Creating pretty documents from R Markdown (Version 0.4.1) [Computer software]. https://CRAN.R-project.org/package=prettydoc
+- R Core Team. (2024). R: A language and environment for statistical computing (Version 4.3.3) [Computer software]. R Foundation for Statistical Computing. https://www.R-project.org/
+- Virtanen, P., Gommers, R., Oliphant, T. E., Haberland, M., Reddy, T., Cournapeau, D., Burovski, E., Peterson, P., Weckesser, W., Bright, J., van der Walt, S. J., Brett, M., Wilson, J., Millman, K. J., Mayorov, N., Nelson, A. R. J., Jones, E., Kern, R., Larson, E., ... SciPy 1.0 Contributors. (2020). SciPy 1.0: Fundamental algorithms for scientific computing in Python. Nature Methods, 17(3), 261-272. https://doi.org/10.1038/s41592-019-0686-2
 - Wei, T., & Simko, V. (2024a). An introduction to corrplot package [Package vignette]. In R package 'corrplot' (Version 0.95). https://cran.r-project.org/web/packages/corrplot/vignettes/corrplot-intro.html
 - Wei, T., & Simko, V. (2024b). R package 'corrplot': Visualization of a correlation matrix (Version 0.95) [Computer software]. https://github.com/taiyun/corrplot

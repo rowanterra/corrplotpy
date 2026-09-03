@@ -297,7 +297,7 @@ def cor_mtest(mat, method: str = "pearson", conf_level: float = 0.95,
         try:
             values = mat.to_numpy(dtype=float, na_value=np.nan)
         except (TypeError, ValueError) as exc:
-            raise ValueError("mat must hold numeric columns; %s" % exc) from exc
+            raise ValueError("mat must contain numeric columns; %s" % exc) from exc
     elif hasattr(mat, "values") and hasattr(mat, "index"):
         raise ValueError("mat must be a DataFrame or a two-dimensional array "
                          "with one variable in each column, not a Series")

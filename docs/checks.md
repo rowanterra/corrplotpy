@@ -20,7 +20,7 @@ on 3.10 and 3.14 on macOS and Windows, with the current releases of the
 dependencies. A second job runs `pytest -q` on Python 3.10 with the declared
 floors, numpy 1.24.4, scipy 1.10.1, pandas 2.0.3, and matplotlib 3.7.5.
 
-The source distribution on PyPI holds the package and the tests but not
+The source distribution on PyPI contains the package and the tests but not
 `docs/` or `compare/`, so the tests that read the comparison assets skip
 there. A run from the sdist reports skipped tests, not failures.
 

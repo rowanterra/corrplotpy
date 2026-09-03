@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.2 (2026-09-03)
+
+### Changed
+
+- The README's images and links are absolute URLs, so the project page on
+  PyPI shows the figures and the links resolve; the comparison document is
+  linked at its GitHub Pages address. The install section names
+  `pip install corrplotpy` first.
+
 ## 1.0.1 (2026-09-03)
 
 ### Fixed
@@ -9,7 +18,7 @@
   k)` does, instead of asking SciPy for at most `k` clusters. A one-variable
   matrix with `order='hclust'` no longer fails. Tie cases are recorded from
   R 4.3.3 in the tests.
-- `p_mat` must hold finite p-values between 0 and 1 in every drawn cell,
+- `p_mat` must contain finite p-values between 0 and 1 in every drawn cell,
   and `lowCI_mat` must not exceed `uppCI_mat`; the check runs before any
   drawing and names the argument.
 - `color_ramp_palette` requires a whole number of colors and at least one

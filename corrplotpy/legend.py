@@ -71,7 +71,7 @@ def colorlegend(colbar: Sequence[str], labels: Sequence, at=None,
 
     colbar = list(colbar) if not isinstance(colbar, str) else [colbar]
     if not colbar:
-        raise ValueError("colbar must hold at least one color")
+        raise ValueError("colbar must contain at least one color")
     labels = list(labels)
     for lim_name, lim in (("xlim", xlim), ("ylim", ylim)):
         lim_values = np.asarray(lim, dtype=float).ravel()

@@ -27,7 +27,7 @@ def cluster_outline(start: int, stop: int, n: int, type: str = "full",
                     diag: bool = True) -> np.ndarray:
     """Vertices of the outline of one cluster block, in plot coordinates.
 
-    The block holds the variables ``start`` to ``stop - 1`` (zero-based) of
+    The block contains the variables ``start`` to ``stop - 1`` (zero-based) of
     an ``n`` by ``n`` matrix plotted with :func:`corrplotpy.corrplot`. For
     ``type='full'`` the outline is the rectangle that R draws. For
     ``type='upper'`` and ``type='lower'`` the outline follows the cells that
@@ -233,7 +233,7 @@ def corrRect(corrRes=None, index: Sequence[int] | None = None,
         if nm.ndim == 1 and nm.size % 4 == 0 and nm.size:
             nm = nm.reshape(-1, 4)
         if nm.ndim != 2 or nm.shape[1] != 4 or nm.shape[0] == 0:
-            raise ValueError("namesMat must hold rows of four names, "
+            raise ValueError("namesMat must contain rows of four names, "
                              "(xName1, yName1, xName2, yName2); got shape %s"
                              % (nm.shape,))
         xy1 = _get_char_xy(nm[:, 0:2], corrPos)

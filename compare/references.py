@@ -425,7 +425,7 @@ REFERENCES = [
               "of Open Sans, and a contour image in the page header. The "
               "DESCRIPTION states License: Apache License (>= 2.0) and "
               "credits Jason Long for the theme; the Cayman GitHub Pages "
-              "theme is CC0 1.0. THIRD_PARTY_NOTICES.md holds the notices.",
+              "theme is CC0 1.0. THIRD_PARTY_NOTICES.md has the notices.",
         sentence="The page format is the cayman theme from prettydoc (Qiu, "
                  "2021), with different colors and fonts.",
     ),

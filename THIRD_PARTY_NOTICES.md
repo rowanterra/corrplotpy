@@ -14,7 +14,7 @@ theme. The theme derives from the Cayman GitHub Pages theme
 (https://github.com/pages-themes/cayman), which is released under CC0 1.0
 Universal. The copy in this repository is modified: the @font-face blocks are
 removed, the text is set in Helvetica, the colors are different, and the
-page header holds a contour image. The file is distributed here under the
+page header has a contour image. The file is distributed here under the
 Apache License, Version 2.0, whose text follows.
 
 Copyright (c) Yixuan Qiu (prettydoc) and Jason Long (Cayman theme).

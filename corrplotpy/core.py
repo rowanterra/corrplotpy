@@ -212,7 +212,7 @@ def _validate_inputs(corr, order, addrect, col_lim, tl_pos, cl_pos, sig_level,
             raise ValueError("%s has an infinite value where corr has a "
                              "value" % name)
         if name == "p_mat" and np.any((drawn < 0) | (drawn > 1)):
-            raise ValueError("p_mat must hold p-values between 0 and 1; got "
+            raise ValueError("p_mat must contain p-values between 0 and 1; got "
                              "values from %g to %g" % (drawn.min(), drawn.max()))
     if lowCI_mat is not None and uppCI_mat is not None:
         low = np.asarray(getattr(lowCI_mat, "values", lowCI_mat), dtype=float)

@@ -353,7 +353,7 @@ GUIDE = {
         "described with the builder above. The save() method writes the "
         "figure to a file and accepts a format, a resolution, dimensions, a "
         "transparent background, and a UTC time in the file name. With "
-        "utc_name=True the file name holds the UTC time to the microsecond; "
+        "utc_name=True the file name is the UTC time to the microsecond; "
         "save() creates the file exclusively and moves to a counter when "
         "the name exists, so the call does not write over an earlier file.",
 
@@ -413,7 +413,7 @@ GUIDE = {
         "Each example below is complete code, and the plot beside the code is "
         "what that code drew when this page was built. All of the examples "
         "start from the setup block, in which df is a DataFrame with one "
-        "variable in each column and tests holds the p-values for df.",
+        "variable in each column and tests is the p-value table for df.",
     ],
 
     "returns": [
