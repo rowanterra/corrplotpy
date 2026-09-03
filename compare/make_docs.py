@@ -112,6 +112,7 @@ def readme() -> str:
     text = ("""# corrplotpy __VERSION__
 
 [![PyPI version](https://img.shields.io/pypi/v/corrplotpy.svg)](https://pypi.org/project/corrplotpy/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22287087.svg)](https://doi.org/10.5281/zenodo.22287087)
 [![tests](https://github.com/rowanterra/corrplotpy/actions/workflows/tests.yml/badge.svg)](https://github.com/rowanterra/corrplotpy/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-forestgreen.svg)](LICENSE)
 ![Python 3.10 to 3.14](https://img.shields.io/badge/python-3.10%%20to%%203.14-forestgreen.svg)
@@ -367,15 +368,18 @@ pytest                             # R is not necessary
 
 ## Releasing
 
-Bump `__version__` in `corrplotpy/__init__.py` and the version in
-`CITATION.cff`, add a section to `CHANGELOG.md`, and rerun the three
-comparison scripts with R so that the recorded evidence names the new
-version (a test checks that `docs/tests_parity.json` was written by the
-released version). Then run `python compare/make_docs.py` and publish a
-GitHub release tagged `vX.Y.Z`. The `publish` workflow runs the checks in
+Run `python compare/bump_version.py X.Y.Z`, which writes the version into
+`corrplotpy/__init__.py`, `CITATION.cff`, the paper's citation, and a new
+section of `CHANGELOG.md`, then write the changelog entry and rerun the
+three comparison scripts with R so that the recorded evidence names the new
+version. Run `python compare/make_docs.py` and publish a GitHub release
+tagged `vX.Y.Z`. A test fails when any file states a version other than the
+package version, and the `publish` workflow refuses a tag that differs
+from the package version. The `publish` workflow runs the checks in
 [docs/checks.md](docs/checks.md), builds the wheel and the sdist, and
 uploads them to PyPI through trusted publishing, so no token is stored in
-the repository. The sdist contains the package and the tests but not `docs/` or
+the repository. Zenodo archives the same release and assigns a version DOI
+under the concept DOI in the citation. The sdist contains the package and the tests but not `docs/` or
 `compare/`, so the tests that read the comparison assets skip there.
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) has the notices for the
 stylesheet of the comparison document.
@@ -384,7 +388,7 @@ stylesheet of the comparison document.
 
 Terra, R. R. (2026). corrplotpy: Visualization of a correlation matrix in
 Python with a style builder (Version __VERSION__) [Computer software].
-https://github.com/rowanterra/corrplotpy
+Zenodo. https://doi.org/10.5281/zenodo.22287087
 
 ```bibtex
 @Manual{corrplotpy,
@@ -392,12 +396,14 @@ https://github.com/rowanterra/corrplotpy
   author = {Rowan R. Terra},
   year   = {2026},
   note   = {Version __VERSION__},
+  doi    = {10.5281/zenodo.22287087},
   url    = {https://github.com/rowanterra/corrplotpy}
 }
 ```
 
-`CITATION.cff` has the same citation in the format GitHub reads. Please
-also cite Wei and Simko (2024) for the R package where applicable.
+The DOI resolves to the newest release archived on Zenodo; each release
+has a DOI of its own on the Zenodo record. `CITATION.cff` has the same
+citation in the format GitHub reads. Please also cite Wei and Simko (2024) for the R package where applicable.
 
 ## License and credit
 

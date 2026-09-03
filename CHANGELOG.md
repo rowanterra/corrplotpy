@@ -4,10 +4,14 @@
 
 ### Changed
 
-- The release is archived on Zenodo; the DOI is added to `CITATION.cff` and
-  the README once Zenodo assigns one. No code changed. Version 1.0.3 was a
-  tag created without a version bump, so no 1.0.3 package exists on PyPI
-  and the number is skipped.
+- Releases are archived on Zenodo. The concept DOI 10.5281/zenodo.22287087
+  resolves to the newest release and is in `CITATION.cff`, the README badge,
+  and the citation. No code changed. Version 1.0.3 was a tag created without
+  a version bump, so no 1.0.3 package exists on PyPI and the number is
+  skipped.
+- `compare/bump_version.py X.Y.Z` writes a new version into every file that
+  states one, and a test fails when `CITATION.cff`, the changelog, the
+  README, or the paper names a different version than the package.
 
 ## 1.0.2 (2026-09-03)
 

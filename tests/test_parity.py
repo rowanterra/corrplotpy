@@ -676,6 +676,35 @@ def test_cor_test_grid_summary_is_current():
     assert summary["environment"]["corrplot"] == "0.95"
 
 
+
+def test_version_is_stated_consistently():
+    """Every file that states the version states the package version.
+
+    CITATION.cff, the changelog, the README title and citation, and the
+    paper's software citation (when the paper folder is present) must name
+    ``corrplotpy.__version__``; ``compare/bump_version.py`` rewrites them
+    together, and this test catches a file that was edited by hand.
+    """
+    root = os.path.join(os.path.dirname(__file__), "..")
+    version = corrplotpy.__version__
+    cff = os.path.join(root, "CITATION.cff")
+    if not os.path.exists(cff):
+        pytest.skip("the repository files are not in the source distribution")
+    with open(cff, encoding="utf-8") as fh:
+        assert re.search(r"^version: %s$" % re.escape(version), fh.read(), re.M)
+    with open(os.path.join(root, "CHANGELOG.md"), encoding="utf-8") as fh:
+        assert re.search(r"^## %s " % re.escape(version), fh.read(), re.M)
+    with open(os.path.join(root, "README.md"), encoding="utf-8") as fh:
+        readme = fh.read()
+    assert readme.startswith("# corrplotpy %s\n" % version)
+    assert "(Version %s)" % version in readme
+    assert "note   = {Version %s}" % version in readme
+    paper = os.path.join(root, "paper", "paper.tex")
+    if os.path.exists(paper):
+        with open(paper, encoding="utf-8") as fh:
+            stated = set(re.findall(r"Version (\d+\.\d+\.\d+)", fh.read()))
+        assert stated == {version}
+
 # ----------------------------------------------------------------------
 # corrplot(): input validation
 # ----------------------------------------------------------------------

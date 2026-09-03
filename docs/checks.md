@@ -70,6 +70,9 @@ The comparison scripts need R with corrplot 0.95 and are run by hand before
 a release; CI does not run them. They write `docs/tests_parity.json`,
 `docs/vignette_parity.json`, and `docs/examples_parity.json`, and a test
 checks that the recorded package version is the released version.
+`compare/bump_version.py X.Y.Z` sets the version in every file that
+states one, and `test_version_is_stated_consistently` fails when a file
+names a different version than the package.
 
 ```
 python compare/run_vignette.py
