@@ -1,0 +1,6 @@
+include LICENSE README.md CHANGELOG.md CITATION.cff THIRD_PARTY_NOTICES.md
+recursive-include tests *.py *.json *.csv *.R
+prune docs
+prune compare
+prune paper
+prune examples

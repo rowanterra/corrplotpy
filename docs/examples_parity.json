@@ -1,0 +1,223 @@
+{
+ "compared": 24,
+ "matching": 24,
+ "max_abs_diff": 7.771561172376096e-16,
+ "rows": [
+  {
+   "example": "01_circle",
+   "cells_R": 121,
+   "cells_Python": 121,
+   "names": "identical",
+   "coords": "identical",
+   "max_abs_diff": 7.771561172376096e-16,
+   "verdict": "MATCH"
+  },
+  {
+   "example": "02_square",
+   "cells_R": 121,
+   "cells_Python": 121,
+   "names": "identical",
+   "coords": "identical",
+   "max_abs_diff": 7.771561172376096e-16,
+   "verdict": "MATCH"
+  },
+  {
+   "example": "03_ellipse",
+   "cells_R": 121,
+   "cells_Python": 121,
+   "names": "identical",
+   "coords": "identical",
+   "max_abs_diff": 7.771561172376096e-16,
+   "verdict": "MATCH"
+  },
+  {
+   "example": "04_number",
+   "cells_R": 121,
+   "cells_Python": 121,
+   "names": "identical",
+   "coords": "identical",
+   "max_abs_diff": 7.771561172376096e-16,
+   "verdict": "MATCH"
+  },
+  {
+   "example": "05_shade",
+   "cells_R": 121,
+   "cells_Python": 121,
+   "names": "identical",
+   "coords": "identical",
+   "max_abs_diff": 7.771561172376096e-16,
+   "verdict": "MATCH"
+  },
+  {
+   "example": "06_color",
+   "cells_R": 121,
+   "cells_Python": 121,
+   "names": "identical",
+   "coords": "identical",
+   "max_abs_diff": 7.771561172376096e-16,
+   "verdict": "MATCH"
+  },
+  {
+   "example": "07_pie",
+   "cells_R": 121,
+   "cells_Python": 121,
+   "names": "identical",
+   "coords": "identical",
+   "max_abs_diff": 7.771561172376096e-16,
+   "verdict": "MATCH"
+  },
+  {
+   "example": "08_upper_td",
+   "cells_R": 66,
+   "cells_Python": 66,
+   "names": "identical",
+   "coords": "identical",
+   "max_abs_diff": 7.771561172376096e-16,
+   "verdict": "MATCH"
+  },
+  {
+   "example": "09_lower",
+   "cells_R": 66,
+   "cells_Python": 66,
+   "names": "identical",
+   "coords": "identical",
+   "max_abs_diff": 7.771561172376096e-16,
+   "verdict": "MATCH"
+  },
+  {
+   "example": "10_hclust_rect",
+   "cells_R": 121,
+   "cells_Python": 121,
+   "names": "identical",
+   "coords": "identical",
+   "max_abs_diff": 7.771561172376096e-16,
+   "verdict": "MATCH"
+  },
+  {
+   "example": "11_aoe",
+   "cells_R": 121,
+   "cells_Python": 121,
+   "names": "identical",
+   "coords": "identical",
+   "max_abs_diff": 7.771561172376096e-16,
+   "verdict": "MATCH"
+  },
+  {
+   "example": "12_fpc",
+   "cells_R": 121,
+   "cells_Python": 121,
+   "names": "identical",
+   "coords": "identical",
+   "max_abs_diff": 7.771561172376096e-16,
+   "verdict": "MATCH"
+  },
+  {
+   "example": "13_coef",
+   "cells_R": 121,
+   "cells_Python": 121,
+   "names": "identical",
+   "coords": "identical",
+   "max_abs_diff": 7.771561172376096e-16,
+   "verdict": "MATCH"
+  },
+  {
+   "example": "14_insig_blank",
+   "cells_R": 121,
+   "cells_Python": 121,
+   "names": "identical",
+   "coords": "identical",
+   "max_abs_diff": 7.771561172376096e-16,
+   "verdict": "MATCH"
+  },
+  {
+   "example": "15_insig_pch",
+   "cells_R": 121,
+   "cells_Python": 121,
+   "names": "identical",
+   "coords": "identical",
+   "max_abs_diff": 7.771561172376096e-16,
+   "verdict": "MATCH"
+  },
+  {
+   "example": "16_label_sig",
+   "cells_R": 121,
+   "cells_Python": 121,
+   "names": "identical",
+   "coords": "identical",
+   "max_abs_diff": 7.771561172376096e-16,
+   "verdict": "MATCH"
+  },
+  {
+   "example": "17_mixed",
+   "cells_R": 121,
+   "cells_Python": 121,
+   "names": "identical",
+   "coords": "identical",
+   "max_abs_diff": 7.771561172376096e-16,
+   "verdict": "MATCH"
+  },
+  {
+   "example": "18_ci_rect",
+   "cells_R": 121,
+   "cells_Python": 121,
+   "names": "identical",
+   "coords": "identical",
+   "max_abs_diff": 7.771561172376096e-16,
+   "verdict": "MATCH"
+  },
+  {
+   "example": "19_general_matrix",
+   "cells_R": 36,
+   "cells_Python": 36,
+   "names": "identical",
+   "coords": "identical",
+   "max_abs_diff": 4.996003610813204e-16,
+   "verdict": "MATCH"
+  },
+  {
+   "example": "20_na_label",
+   "cells_R": 117,
+   "cells_Python": 117,
+   "names": "identical",
+   "coords": "identical",
+   "max_abs_diff": 7.771561172376096e-16,
+   "verdict": "MATCH"
+  },
+  {
+   "example": "21_srt_percent",
+   "cells_R": 121,
+   "cells_Python": 121,
+   "names": "identical",
+   "coords": "identical",
+   "max_abs_diff": 7.771561172376096e-16,
+   "verdict": "MATCH"
+  },
+  {
+   "example": "22_legend_bottom",
+   "cells_R": 55,
+   "cells_Python": 55,
+   "names": "identical",
+   "coords": "identical",
+   "max_abs_diff": 7.771561172376096e-16,
+   "verdict": "MATCH"
+  },
+  {
+   "example": "23_col2_palette",
+   "cells_R": 121,
+   "cells_Python": 121,
+   "names": "identical",
+   "coords": "identical",
+   "max_abs_diff": 7.771561172376096e-16,
+   "verdict": "MATCH"
+  },
+  {
+   "example": "24_corrrect",
+   "cells_R": 121,
+   "cells_Python": 121,
+   "names": "identical",
+   "coords": "identical",
+   "max_abs_diff": 7.771561172376096e-16,
+   "verdict": "MATCH"
+  }
+ ]
+}

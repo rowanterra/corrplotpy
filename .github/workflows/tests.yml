@@ -1,0 +1,96 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+# the default token can only read the repository
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+        exclude:
+          # one full matrix on Linux; the other two systems run the ends
+          - os: macos-latest
+            python-version: "3.11"
+          - os: macos-latest
+            python-version: "3.12"
+          - os: macos-latest
+            python-version: "3.13"
+          - os: windows-latest
+            python-version: "3.11"
+          - os: windows-latest
+            python-version: "3.12"
+          - os: windows-latest
+            python-version: "3.13"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
+        with:
+          node-version: "20"
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - run: python -m pytest --doctest-modules corrplotpy -q
+      - run: node --check compare/builder.js
+
+  minimum-dependencies:
+    # the declared floors, on the oldest supported Python
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: "3.10"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
+        with:
+          node-version: "20"
+      - run: pip install "numpy==1.24.4" "scipy==1.10.1" "pandas==2.0.3" "matplotlib==3.7.5" pytest pillow
+      - run: pip install --no-deps -e .
+      - run: pytest -q
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
+        with:
+          node-version: "20"
+      - run: pip install -e ".[dev]"
+      - run: ruff check corrplotpy compare tests examples
+      - run: mypy corrplotpy compare tests examples
+      - name: generated files agree with their sources
+        run: |
+          python compare/make_builder_data.py
+          python compare/make_docs.py
+          python compare/evidence.py
+          python compare/make_citation_audit.py
+          git diff --exit-code -- README.md docs/builder_data.json docs/comparison.html docs/evidence.tex docs/citation_audit.xlsx
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: "3.12"
+      - run: pip install build twine
+      - run: python -m build
+      - run: python -m twine check dist/*
+      - name: version in CITATION.cff agrees with the package
+        run: |
+          pkg=$(grep -E '^__version__' corrplotpy/__init__.py | sed -E 's/.*"(.*)"/\1/')
+          cff=$(grep -E '^version:' CITATION.cff | sed 's/version: *//')
+          test "$pkg" = "$cff" || { echo "package $pkg, CITATION.cff $cff"; exit 1; }

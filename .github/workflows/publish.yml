@@ -1,0 +1,105 @@
+name: publish
+
+# Builds the wheel and the sdist and uploads them to PyPI when a GitHub
+# release is published. Uses PyPI trusted publishing, so no token is stored
+# in the repository: PyPI trusts this workflow in this repository directly.
+# One-time setup on pypi.org: Your projects > Publishing > add a pending
+# publisher with owner rowanterra, repository corrplotpy, workflow
+# publish.yml, environment pypi.
+#
+# The upload happens only when the tests, the lint and type checks, and the
+# generated-file check pass and the release tag, the package version and the
+# version in CITATION.cff agree. The jobs are the same commands as
+# tests.yml runs on every push; docs/checks.md lists them.
+
+on:
+  release:
+    types: [published]
+
+# the default token can only read the repository; the publish job adds
+# the id-token it needs for trusted publishing
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - name: tag, package and CITATION.cff agree
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          pkg=$(grep -E '^__version__' corrplotpy/__init__.py | sed -E 's/.*"(.*)"/\1/')
+          cff=$(grep -E '^version:' CITATION.cff | sed 's/version: *//')
+          echo "tag $tag, package $pkg, CITATION.cff $cff"
+          test "$tag" = "$pkg" && test "$pkg" = "$cff"
+
+  tests:
+    needs: check
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.14"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
+        with:
+          node-version: "20"
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - run: python -m pytest --doctest-modules corrplotpy -q
+
+  lint:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
+        with:
+          node-version: "20"
+      - run: pip install -e ".[dev]"
+      - run: ruff check corrplotpy compare tests examples
+      - run: mypy corrplotpy compare tests examples
+      - run: node --check compare/builder.js
+      - name: generated files agree with their sources
+        run: |
+          python compare/make_builder_data.py
+          python compare/make_docs.py
+          python compare/evidence.py
+          python compare/make_citation_audit.py
+          git diff --exit-code -- README.md docs/builder_data.json docs/comparison.html docs/evidence.tex docs/citation_audit.xlsx
+
+  build:
+    needs: [tests, lint]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade build twine
+      - run: python -m build
+      - run: python -m twine check dist/*
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        with:
+          name: dist
+          path: dist/
+
+  pypi:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33  # release/v1 (v1.14)

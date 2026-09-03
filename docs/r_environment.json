@@ -1,0 +1,10 @@
+{
+  "r_version": "R version 4.3.3 (2024-02-29)",
+  "platform": "x86_64-pc-linux-gnu (64-bit)",
+  "locale": "C",
+  "blas": "/usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.0",
+  "lapack": "/usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0",
+  "corrplot": "0.95",
+  "seriation": "1.5.8",
+  "recorded": "2026-09-03T13:38:47Z"
+}
