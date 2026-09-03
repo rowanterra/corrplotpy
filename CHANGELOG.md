@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.4 (2026-09-03)
+
+### Changed
+
+- The release is archived on Zenodo; the DOI is added to `CITATION.cff` and
+  the README once Zenodo assigns one. No code changed. Version 1.0.3 was a
+  tag created without a version bump, so no 1.0.3 package exists on PyPI
+  and the number is skipped.
+
 ## 1.0.2 (2026-09-03)
 
 ### Changed

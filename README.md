@@ -1,4 +1,4 @@
-# corrplotpy 1.0.2
+# corrplotpy 1.0.4
 
 [![PyPI version](https://img.shields.io/pypi/v/corrplotpy.svg)](https://pypi.org/project/corrplotpy/)
 [![tests](https://github.com/rowanterra/corrplotpy/actions/workflows/tests.yml/badge.svg)](https://github.com/rowanterra/corrplotpy/actions/workflows/tests.yml)
@@ -436,7 +436,7 @@ stylesheet of the comparison document.
 ## Citation
 
 Terra, R. R. (2026). corrplotpy: Visualization of a correlation matrix in
-Python with a style builder (Version 1.0.2) [Computer software].
+Python with a style builder (Version 1.0.4) [Computer software].
 https://github.com/rowanterra/corrplotpy
 
 ```bibtex
@@ -444,7 +444,7 @@ https://github.com/rowanterra/corrplotpy
   title  = {corrplotpy: Visualization of a Correlation Matrix in Python with a Style Builder},
   author = {Rowan R. Terra},
   year   = {2026},
-  note   = {Version 1.0.2},
+  note   = {Version 1.0.4},
   url    = {https://github.com/rowanterra/corrplotpy}
 }
 ```
