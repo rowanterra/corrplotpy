@@ -43,16 +43,16 @@ annotated are the typing contract.
 python compare/make_builder_data.py
 python compare/make_docs.py
 python compare/evidence.py
-python compare/make_citation_audit.py
-git diff --exit-code -- README.md docs/builder_data.json docs/comparison.html docs/evidence.tex docs/citation_audit.xlsx
+python compare/make_citation_audit.py --check
+git diff --exit-code -- README.md docs/builder_data.json docs/comparison.html docs/evidence.tex
 ```
 
-The README, builder data, comparison document, citation workbook, and the
-numbers the paper reads are regenerated and must not differ from the
-committed files. The workbook's timestamps are the recorded date of the
-evidence, so a rebuild without a change in content writes the same bytes.
-The figures in `docs/` depend on the installed fonts and are outside this
-check.
+The README, builder data, comparison document, and the numbers the paper
+reads are regenerated and must not differ from the committed files. The
+citation workbook is compared cell by cell with a rebuild, because the
+bytes of an xlsx file depend on the openpyxl and zlib versions that wrote
+it. The figures in `docs/` depend on the installed fonts and are outside
+this check.
 
 ## Package
 

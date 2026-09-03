@@ -143,7 +143,7 @@ def main() -> None:
     text = "\n".join(lines)
     if args.markdown:
         os.makedirs(os.path.dirname(os.path.abspath(args.markdown)), exist_ok=True)
-        with open(args.markdown, "w") as fh:
+        with open(args.markdown, "w", encoding="utf-8") as fh:
             fh.write(text + "\n")
         print("written:", args.markdown)
 

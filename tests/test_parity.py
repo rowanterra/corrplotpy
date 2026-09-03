@@ -51,7 +51,7 @@ def _close_figures():
 
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-with open(os.path.join(HERE, "data", "r_reference.json")) as fh:
+with open(os.path.join(HERE, "data", "r_reference.json"), encoding="utf-8") as fh:
     REF = json.load(fh)
 
 M = mtcars().corr()
@@ -69,7 +69,7 @@ def test_col1_matches_r():
     assert COL1("YlOrBr", 5) == REF["COL1_YlOrBr_5"]
 
 
-with open(os.path.join(HERE, "data", "r_palettes.json")) as fh:
+with open(os.path.join(HERE, "data", "r_palettes.json"), encoding="utf-8") as fh:
     PALETTES = json.load(fh)
 
 

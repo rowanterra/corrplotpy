@@ -57,18 +57,20 @@ SETTINGS = [
 
 
 def generate(setting: dict, lang: str) -> str:
+    # The data file is read by node from its path: the file is larger
+    # than a Windows command line allows as an argument.
     script = """
     // with node -e, process.argv[1] is the first argument after the script
-    global.window = { CORRPLOT_DEMO: JSON.parse(process.argv[1]) };
+    const fs = require("fs");
+    global.window = { CORRPLOT_DEMO: JSON.parse(fs.readFileSync(process.argv[1], "utf8")) };
     const b = require(process.argv[2]);
     const st = Object.assign({}, b.defaults, JSON.parse(process.argv[3]));
     process.stdout.write(process.argv[4] === "r" ? b.rCode(st) : b.pythonCode(st));
     """
-    with open(DATA, encoding="utf-8") as fh:
-        data = fh.read()
-    out = subprocess.run(["node", "-e", script, data, BUILDER,
+    out = subprocess.run(["node", "-e", script, DATA, BUILDER,
                           json.dumps(setting), lang],
-                         capture_output=True, text=True, check=True)
+                         capture_output=True, text=True, check=True,
+                         encoding="utf-8")
     return out.stdout
 
 
@@ -118,15 +120,15 @@ def test_legend_default_follows_corrplot():
     otherwise; the preview and the generated code both leave it to that
     default."""
     script = """
-    global.window = { CORRPLOT_DEMO: JSON.parse(process.argv[1]) };
+    const fs = require("fs");
+    global.window = { CORRPLOT_DEMO: JSON.parse(fs.readFileSync(process.argv[1], "utf8")) };
     const b = require(process.argv[2]);
     const out = ["full", "upper", "lower"].map(t =>
       b.legendPos(Object.assign({}, b.defaults, { type: t })));
     process.stdout.write(out.join(","));
     """
-    with open(DATA, encoding="utf-8") as fh:
-        data = fh.read()
-    out = subprocess.run(["node", "-e", script, data, BUILDER],
-                         capture_output=True, text=True, check=True).stdout
+    out = subprocess.run(["node", "-e", script, DATA, BUILDER],
+                         capture_output=True, text=True, check=True,
+                         encoding="utf-8").stdout
     assert out == "r,r,b"
     assert "cl_pos" not in generate({"type": "lower"}, "python")

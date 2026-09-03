@@ -52,7 +52,7 @@ def run_r(tmpdir: str, gvals_path: str) -> None:
                      % (tmpdir, ex["id"]))
     lines.append("invisible(dev.off())")
     path = os.path.join(tmpdir, "values.R")
-    with open(path, "w") as fh:
+    with open(path, "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
     subprocess.run(["Rscript", path], check=True, capture_output=True)
 
@@ -113,7 +113,7 @@ def main() -> None:
     with tempfile.TemporaryDirectory() as tmpdir:
         gvals_path = os.path.join(tmpdir, "g.csv")
         run_r(tmpdir, gvals_path)
-        with open(gvals_path) as fh:
+        with open(gvals_path, encoding="utf-8") as fh:
             gvals = [float(v) for v in fh.readlines()[1:] if v.strip()]
         run_py(tmpdir, gvals)
         table = compare(tmpdir)
@@ -127,7 +127,7 @@ def main() -> None:
                    "rows": table.to_dict(orient="records")},
                   fh, indent=1, default=str, allow_nan=False)
     out = os.path.join(args.outdir, "parity.md")
-    with open(out, "w") as fh:
+    with open(out, "w", encoding="utf-8") as fh:
         fh.write("# Numeric parity with R corrplot 0.95\n\n")
         fh.write("Each row runs the same call in both languages and compares "
                  "the returned `corrPos` table: variable names in plot order, "

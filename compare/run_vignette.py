@@ -172,7 +172,7 @@ def write_r_script(path: str, outdir: str, shared: str) -> None:
             lines.append("write.csv(res$corrPos, '%s/%s_r.csv', row.names = FALSE)"
                          % (outdir, chunk["id"]))
         lines.append("invisible(dev.off())")
-    with open(path, "w") as fh:
+    with open(path, "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
 
 

@@ -89,7 +89,7 @@ def main() -> None:
     args = ap.parse_args()
     payload = build()
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
-    with open(args.out, "w") as fh:
+    with open(args.out, "w", encoding="utf-8") as fh:
         json.dump(payload, fh, separators=(",", ":"))
     print("written: %s (%d coefficients, %d palettes, %d variables)"
           % (args.out, len(payload["methods"]), len(payload["palettes"]),

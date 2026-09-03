@@ -94,8 +94,12 @@
   and passes with the current pandas, matplotlib, and Pillow type hints; ruff
   and mypy cover the examples as well; the publish workflow runs the same
   lint, type, and generated-file checks as the push workflow, and the
-  citation workbook is in that check with timestamps fixed to the recorded
-  date, so a rebuild writes the same bytes.
+  citation workbook is in that check, compared cell by cell with a rebuild
+  (`make_citation_audit.py --check`), because the bytes of an xlsx file
+  depend on the openpyxl and zlib versions that wrote it. The builder test
+  hands node the path of the data file instead of the file's content, which
+  is longer than a Windows command line allows. The actions are pinned to
+  their current releases, which run on Node 24.
 
 - Documentation claims are bounded to the recorded environment and the
   tested examples; the argument count is 90 named and 5 dots; the two

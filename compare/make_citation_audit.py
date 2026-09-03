@@ -163,10 +163,46 @@ def _stabilize(path: str, stamp: datetime.datetime) -> None:
             dst.writestr(fresh, data)
 
 
+def check(path: str) -> bool:
+    """Whether the workbook at ``path`` holds the cells a rebuild writes.
+
+    The comparison is by cell value, because the bytes of an xlsx file
+    depend on the openpyxl and zlib versions that wrote it.
+    """
+    import tempfile
+
+    from openpyxl import load_workbook
+
+    with tempfile.TemporaryDirectory() as tmp:
+        fresh = build(os.path.join(tmp, "fresh.xlsx"))
+        a = load_workbook(path).active
+        b = load_workbook(fresh).active
+    rows_a = [[c.value for c in row] for row in a.iter_rows()]
+    rows_b = [[c.value for c in row] for row in b.iter_rows()]
+    if rows_a == rows_b:
+        return True
+    for i, (ra, rb) in enumerate(zip(rows_a, rows_b), start=1):
+        if ra != rb:
+            print("row %d differs:\n  committed: %r\n  rebuilt:   %r" % (i, ra, rb))
+            break
+    if len(rows_a) != len(rows_b):
+        print("row counts differ: committed %d, rebuilt %d"
+              % (len(rows_a), len(rows_b)))
+    return False
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="docs/citation_audit.xlsx")
+    ap.add_argument("--check", action="store_true",
+                    help="compare the cells of the workbook at --out with a "
+                         "rebuild instead of writing; exit 1 on a difference")
     args = ap.parse_args()
+    if args.check:
+        ok = check(args.out)
+        print("citation workbook %s" % ("agrees with its sources" if ok
+                                        else "differs from its sources"))
+        raise SystemExit(0 if ok else 1)
     print("written:", build(args.out))
     open_items = [r["marker"] for r in REFERENCES
                   if r["verified"] != "Verified"]

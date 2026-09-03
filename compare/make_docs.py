@@ -116,24 +116,27 @@ def readme() -> str:
 [![License: MIT](https://img.shields.io/badge/license-MIT-forestgreen.svg)](LICENSE)
 ![Python 3.10 to 3.14](https://img.shields.io/badge/python-3.10%%20to%%203.14-forestgreen.svg)
 
-`corrplot` (Wei & Simko, 2024b) is an R package for displaying a correlation
-matrix. `corrplot` has approximately 50 parameters, seven symbols, four
-reordering algorithms, and a significance test in each cell. `matplotlib` and `seaborn`
-draw a heatmap of a matrix, but neither library draws the symbols, computes
-the orderings, or marks the cells that fail a test. Two Python implementations
-have the `corrplot` name. The `Corrplot` class of biokit (Cokelaer, 2021)
-draws eight symbols and orders by a SciPy linkage, and the `corrplot` function
-of Louridas (2013) draws ellipses and blanks cells by a p-value threshold.
-Neither implementation follows the R argument list or reports agreement with R
-output.
+`corrplotpy` is a Python port of the R package
+[corrplot](https://github.com/taiyun/corrplot) 0.95 (Wei & Simko, 2024b) on
+`matplotlib`. `corrplotpy` has a Python function for each function in
+`corrplot`, with the same argument names and defaults, and output that agrees
+with R within the tolerances the Verification section reports. The one change
+in syntax is that a dot in an R argument name is replaced with an underscore
+in the Python implementation. [The comparison document](docs/comparison.html)
+has a style builder that writes the Python code or the R code for a plot and
+shows every example of the `corrplot` vignette in Python and in R.
 
-Switching an analysis pipeline from R to Python therefore requires writing the plot again,
-and the new plot does not have the same formatting. `corrplotpy` has a Python
-function for each function in [corrplot](https://github.com/taiyun/corrplot)
-0.95, with the same argument names and defaults, and output that agrees with R
-within the tolerances the Verification section reports. The one change in
-syntax is that a dot in an R argument name is replaced with an underscore in
-the Python implementation.
+`corrplot` displays a correlation matrix with approximately 50 parameters,
+seven symbols, four reordering algorithms, and a significance test in each
+cell. `matplotlib` and `seaborn` draw a heatmap of a matrix, but neither
+library draws the symbols, computes the orderings, or marks the cells that
+fail a test. Two Python implementations have the `corrplot` name. The
+`Corrplot` class of biokit (Cokelaer, 2021) draws eight symbols and orders by
+a SciPy linkage, and the `corrplot` function of Louridas (2013) draws
+ellipses and blanks cells by a p-value threshold. Neither implementation
+follows the R argument list or reports agreement with R output, so switching
+an analysis pipeline from R to Python has required writing the plot again,
+and the new plot did not have the same formatting.
 
 Every example in [the comparison document](docs/comparison.html) was run in
 both languages at the same figure size, 7 by 7 inches at 100 dpi with a 12
@@ -1245,11 +1248,11 @@ def document(embed: bool, shell: bool | None = None) -> str:
     """
     if shell is None:
         shell = not embed
-    with open(CSS_PATH) as fh:
+    with open(CSS_PATH, encoding="utf-8") as fh:
         cayman = fh.read()
-    with open(JS_PATH) as fh:
+    with open(JS_PATH, encoding="utf-8") as fh:
         builder_js = fh.read()
-    with open(BUILDER_DATA) as fh:
+    with open(BUILDER_DATA, encoding="utf-8") as fh:
         builder_data = fh.read()
 
     # the date of the recorded comparison, so the page is reproducible
@@ -1340,21 +1343,21 @@ def main() -> None:
     cli = ap.parse_args()
 
     readme_path = os.path.join(ROOT, "README.md")
-    with open(readme_path, "w") as fh:
+    with open(readme_path, "w", encoding="utf-8") as fh:
         fh.write(readme())
     print("written:", readme_path)
 
     doc_path = os.path.join(ROOT, "docs", "comparison.html")
-    with open(doc_path, "w") as fh:
+    with open(doc_path, "w", encoding="utf-8") as fh:
         fh.write(document(embed=False))
     print("written:", doc_path)
 
     if cli.embed:
-        with open(cli.embed, "w") as fh:
+        with open(cli.embed, "w", encoding="utf-8") as fh:
             fh.write(document(embed=True))
         print("written:", cli.embed)
     if cli.standalone:
-        with open(cli.standalone, "w") as fh:
+        with open(cli.standalone, "w", encoding="utf-8") as fh:
             fh.write(document(embed=True, shell=True))
         print("written:", cli.standalone)
 
