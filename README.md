@@ -14,7 +14,7 @@ with R within the tolerances the Verification section reports. The one change
 in syntax is that a dot in an R argument name is replaced with an underscore
 in the Python implementation. [The comparison document](https://rowanterra.com/corrplotpy/comparison.html)
 has a style builder that writes the Python code or the R code for a plot and
-shows every example of the `corrplot` vignette in Python and in R.
+shows the examples of the `corrplot` vignette in Python and in R.
 
 `corrplot` displays a correlation matrix with approximately 50 parameters,
 seven symbols, four reordering algorithms, and a significance test in each
@@ -28,8 +28,8 @@ follows the R argument list or reports agreement with R output, so switching
 an analysis pipeline from R to Python has required writing the plot again,
 and the new plot did not have the same formatting.
 
-Every example in [the comparison document](https://rowanterra.com/corrplotpy/comparison.html) was run in
-both languages at the same figure size, 7 by 7 inches at 100 dpi with a 12
+The examples in [the comparison document](https://rowanterra.com/corrplotpy/comparison.html) were run in
+both languages at one figure size, 7 by 7 inches at 100 dpi with a 12
 point font. The comparison script placed the two plots side by side, added
 the labels and the divider, and reduced the combined PNG to a 192-color
 palette; neither plot was retouched or rescaled. The cell table each call
@@ -299,13 +299,13 @@ corrplot(10*abs(M2), is.corr = FALSE, col.lim = c(0, 10), tl.cex = 1.5)
 
 ## Verification
 
-Every number below comes from a file that a comparison script wrote with
+The numbers below come from files that the comparison scripts wrote with
 R version 4.3.3 and corrplot 0.95 on 2026-09-03. The platform, locale,
 and BLAS/LAPACK libraries are in `docs/r_environment.json`, and the scripts
 stop if another corrplot version is loaded.
 
-`compare/run_vignette.py` renders each figure of the comparison document in
-both languages and compares the cell table for each example that returns one.
+`compare/run_vignette.py` renders the figures of the comparison document in
+both languages and compares the cell tables of the examples that return one.
 32 of the 40 figures return a table, and
 32 of 32 agree, largest difference 5.1e-15
 (`docs/vignette_parity.json`). The scripts do not compare the other
@@ -317,7 +317,7 @@ comes from the seriation package.
 examples: 24 of 24 agree, largest difference
 7.8e-16 (`docs/examples_parity.json`).
 
-`compare/compare_tests.py` runs `cor_test()` against R's `cor.test()` over
+`compare/compare_tests.py` compares `cor_test()` with R's `cor.test()` over
 594 cases: sample sizes 5 to 100, three methods, three
 alternatives, exact and asymptotic, with and without ties, with and without
 the continuity correction. 594 of 594 agree within
@@ -331,13 +331,14 @@ the same default; the 5 dots arguments become explicit keywords
 
 The 253 tests in `tests/` use values recorded from R and do not need R;
 252 of 253 passed in the run that wrote this file.
-They cover palettes color by color, the linkages against R's leaf order,
+They cover palettes color by color, the linkages compared with R's leaf order,
 p-values and statistics from the three test methods including ties and the
 continuity correction, cell tables, symbol dimensions, input validation, the
 `save()` method, and the code the style builder generates, which one test runs
 through the package.
 
-Five details required explicit handling to agree with R.
+Agreement with R required explicit handling of palette truncation, the
+`hclust` linkages, `cor_test`, symbol geometry, and text layout.
 
 `COL2('RdBu', 200)` returns the 200 color codes that R returns because the
 port truncates each channel where R truncates it, and rounding instead would
@@ -346,7 +347,7 @@ cell for `r` takes color `min(n, floor((r + 1) / 2 * n) + 1)`.
 
 The linkages of `hclust` needed a transform. R applies the Lance-Williams
 equation to the distances for `ward.D`, `median`, and `centroid`; SciPy squares
-the distances first. corrplotpy hands SciPy the square root of the distance for
+the distances first. corrplotpy passes SciPy the square root of the distance for
 those three, which reproduces R's merge sequence on the test matrices. R
 accepts nine linkage names, of which `ward` and `ward.D` select the same
 method.
@@ -460,15 +461,15 @@ citation in the format GitHub reads. Please also cite Wei and Simko (2024) for t
 
 ## License and credit
 
-`corrplotpy` is a port of `corrplot` by Taiyun Wei and Viliam Simko (Wei & Simko, 2024b), with work
+`corrplotpy` is a port of `corrplot` by Taiyun Wei and Viliam Simko (Wei & Simko, 2024b), with contributions
 from Michael Levy, Yihui Xie, Yan Jin, Jeff Zemla, Moritz Freidank, Jun Cai,
 and Tomas Protivinsky. The R package is MIT licensed and is at
 [github.com/taiyun/corrplot](https://github.com/taiyun/corrplot). corrplotpy
 has the same license and keeps the original copyright notice with its own.
 corrplotpy is not an official part of the R package.
 
-The ellipse comes from the work of Murdoch and Chow (1996). The pie and the
-shade come from the work of Friendly (2002). The R package records the same
+The ellipse is from Murdoch and Chow (1996). The pie and the shade are from
+Friendly (2002). The R package records the same
 credit.
 
 The example data is `mtcars` (Henderson & Velleman, 1981) from R, so both

@@ -1,6 +1,6 @@
 # Checks
 
-The commands below are the ones `.github/workflows/tests.yml` runs on every
+The commands below are the ones `.github/workflows/tests.yml` runs on each
 push and pull request and `.github/workflows/publish.yml` runs before an
 upload to PyPI. `tests/test_parity.py::test_checks_record_matches_workflows`
 fails when a command here differs from the workflow files. The
@@ -34,7 +34,7 @@ mypy corrplotpy compare tests examples
 Ruff runs the rules `E4`, `E7`, `E9`, `F`, `I`, `RUF100`, `B006`, and `B008`
 at ruff 0.15. mypy runs at mypy 1.20 with `ignore_missing_imports` and
 `check_untyped_defs`, so the bodies of unannotated functions are checked
-as well; the package ships `py.typed`, and the public signatures that are
+as well; the package includes `py.typed`, and the public signatures that are
 annotated are the typing contract.
 
 ## Generated files
@@ -70,8 +70,8 @@ The comparison scripts need R with corrplot 0.95 and are run by hand before
 a release; CI does not run them. They write `docs/tests_parity.json`,
 `docs/vignette_parity.json`, and `docs/examples_parity.json`, and a test
 checks that the recorded package version is the released version.
-`compare/bump_version.py X.Y.Z` sets the version in every file that
-states one, and `test_version_is_stated_consistently` fails when a file
+`compare/bump_version.py X.Y.Z` writes the version into the files that
+state one, and `test_version_is_stated_consistently` fails when a file
 names a different version than the package.
 
 ```

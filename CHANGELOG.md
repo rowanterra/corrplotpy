@@ -9,7 +9,7 @@
   and the citation. No code changed. Version 1.0.3 was a tag created without
   a version bump, so no 1.0.3 package exists on PyPI and the number is
   skipped.
-- `compare/bump_version.py X.Y.Z` writes a new version into every file that
+- `compare/bump_version.py X.Y.Z` writes the new version into the files that
   states one, and a test fails when `CITATION.cff`, the changelog, the
   README, or the paper names a different version than the package.
 
@@ -31,7 +31,7 @@
   k)` does, instead of asking SciPy for at most `k` clusters. A one-variable
   matrix with `order='hclust'` no longer fails. Tie cases are recorded from
   R 4.3.3 in the tests.
-- `p_mat` must contain finite p-values between 0 and 1 in every drawn cell,
+- `p_mat` must contain finite p-values between 0 and 1 in the cells that are shown,
   and `lowCI_mat` must not exceed `uppCI_mat`; the check runs before any
   drawing and names the argument.
 - `color_ramp_palette` requires a whole number of colors and at least one
@@ -44,12 +44,12 @@
   the tie warning, Spearman returns t = inf at a perfect rank order, a
   Pearson correlation of -1 returns -inf, and the exact Kendall distribution
   works for any sample size.
-- `corrplot` validates every argument up front and names the argument in the
+- `corrplot` validates all arguments before drawing and names the argument in the
   message: matrix shape and finiteness, `col_lim`, `tl_pos`, `cl_pos`,
   `sig_level`, `p_mat` and the CI matrices, `figsize`, `mar`, `pointsize`,
   the numeric and boolean options, and `number_font`.
-- A matrix whose extreme values sit on the diagonal draws with `diag=False`;
-  scalar and tuple colors are one color; a constant matrix asks for
+- A matrix whose extreme values are on the diagonal draws with `diag=False`;
+  scalar and tuple colors are one color; a constant matrix requires
   `col_lim`; empty legend labels and a NaN matrix no longer fail.
 - AOE and FPC reject an asymmetric matrix; `hclust` reads the lower
   triangle as R does and reports missing values in plain words;
@@ -85,14 +85,14 @@
   `type` and `diag`. The style builder draws the same outlines.
 - `col` accepts a matplotlib colormap by name or as an object, sampled at
   200 colors; the builder offers all sixteen corrplot palettes and viridis,
-  cividis, plasma, and magma in two rows of ten, and notes that every
-  ColorBrewer palette in `COL1` and `COL2` has ColorBrewer's colorblind-safe
+  cividis, plasma, and magma in two rows of ten, and notes that the
+  ColorBrewer palettes in `COL1` and `COL2` all have ColorBrewer's colorblind-safe
   flag. A reverse switch turns the palette around and writes `[::-1]`,
   the `_r` colormap name, `rev()`, or `direction = -1`. The symbol picker
   starts with the color symbol.
 - `compare/compare_tests.py`, which compares `cor_test()` with R's
-  `cor.test()` over 594 cases and records the R environment; every
-  comparison script now records the R version, platform, locale, and
+  `cor.test()` over 594 cases and records the R environment; the
+  comparison scripts now record the R version, platform, locale, and
   BLAS/LAPACK libraries, and the README, comparison document, and paper read
   their numbers from those files.
 - Tests for the builder code, all sixteen palettes at n = 7 and n = 200,
@@ -119,7 +119,7 @@
   citation workbook is in that check, compared cell by cell with a rebuild
   (`make_citation_audit.py --check`), because the bytes of an xlsx file
   depend on the openpyxl and zlib versions that wrote it. The builder test
-  hands node the path of the data file instead of the file's content, which
+  passes node the path of the data file instead of the file's content, which
   is longer than a Windows command line allows. The actions are pinned to
   their current releases, which run on Node 24.
 
@@ -130,8 +130,8 @@
   test keeps that list equal to the workflow files.
 - Packaging uses the SPDX license field and setuptools 77; the classifier is
   Production/Stable, as the 1.0.0 notes say the API is; ruff and mypy are pinned with an explicit rule set; CI covers Python
-  3.10 to 3.14 on three systems, builds the package, checks the generated
-  files against their sources, pins each action to a commit, and gates
+  3.10 to 3.14 on three systems, builds the package, compares the generated
+  files with their sources, pins each action to a commit, and gates
   publishing on the tests and on version agreement.
 
 ## 1.0.0
@@ -151,7 +151,7 @@ of corrplotpy is the API of corrplot.
   `df.corr(method=...)` and `cor_mtest(df, method=...)` into the code.
 - New `addCoef_col='auto'`. The option prints each number in black or white,
   whichever has the higher WCAG 2.1 contrast ratio with the color under it, so
-  a number on a dark cell stays readable. R takes one color for every number.
+  a number on a dark cell stays readable. R takes one color for all numbers.
 - New `tl_srt_row` parameter. R turns the column names with `tl.srt` and
   keeps the row names horizontal. `tl_srt_row` turns the row names by an
   angle of their own. The default of 0 degrees reproduces the R result.
@@ -164,22 +164,22 @@ of corrplotpy is the API of corrplot.
   dimensions.
 - The style builder puts one group of names on the diagonal for an upper plot
   or a lower plot, as R does with `tl.pos` of `"td"` and `"ld"`.
-- The controls of the style builder now sit in five groups that open and
+- The controls of the style builder are now in five groups that open and
   close, each on its own background.
 - The document takes a new title, a contour map in the page
   header, and a color palette of forest green and dusty plum on a warm
   off-white. The text is set in Helvetica, the font that R measures text with.
 - The long notes in the style builder are now an (i) that shows the text when
   the pointer rests on it.
-- Python comes first in every pair: code panes, figure pairs, README tables,
+- Python comes first in all pairs: code panes, figure pairs, README tables,
   and the setup block. The version number is in the page
-  subtitle, the README title and the label of each figure pair.
+  subtitle, the README title and the labels of the figure pairs.
 - The anatomy figure numbers eleven parts of one plot and names the parameter
-  for each in a key.
+  of each part in a key.
 - The guide is now the first tab. It opens with a statement of need and a
   figure that names each part of a corrplot with the parameter that changes
   it. The comparison is the second tab.
-- The 40 examples sit in seven panels, one for each group of features. All
+- The 40 examples are in seven panels, one for each group of features. All
   seven start closed.
 - The verification is a table with one row for each check.
 - The Zoo data of two examples now has a citation (Forsyth, 1990).
@@ -210,7 +210,7 @@ Closes the gaps the first release documented.
 - Kendall and Spearman p-values are now R's exact ones: the inversion-count
   recursion below n = 50 for Kendall, enumeration up to n = 9 and the AS 89
   Edgeworth series above it for Spearman, with R's tie-corrected asymptotics
-  when the data have ties. Checked against R over a grid of sample sizes,
+  when the data have ties. Compared with R over a grid of sample sizes,
   methods and alternatives; the current grid and result are in
   `docs/tests_parity.json` (see 1.0.1).
 - Text is measured and drawn in a Helvetica-metric font, which is what R's
@@ -236,5 +236,5 @@ First release. Ports R corrplot 0.95 in full:
   legend
 - `corrplot_mixed`, `cor_mtest`, `corrMatOrder`, `corrRect`,
   `corrRect_hclust`, `colorlegend`, `COL1`, `COL2`
-- version numbering tracks the R release this port follows; the trailing
+- version numbering follows the R release this port follows; the trailing
   number is the port's own patch level

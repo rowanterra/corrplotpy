@@ -56,7 +56,7 @@ def _as_color_list(col) -> list:
 
     A single color, given as a string or as an RGB(A) tuple of numbers, is
     a palette of one color, which R also accepts. A sequence is taken as
-    given. Every entry must be a color matplotlib or R understands.
+    given. All entries must be colors that matplotlib or R accepts.
 
     A matplotlib colormap, given as a ``Colormap`` or as a registered
     name that is not itself a color (``'viridis'``, ``'cividis'``), is
@@ -180,13 +180,13 @@ def _validate_inputs(corr, order, addrect, col_lim, tl_pos, cl_pos, sig_level,
                          "got %r" % (", ".join(repr(c) for c in CL_POS), cl_pos))
 
     # corrplot's documentation uses sig_level = -1 with insig='p-value' to
-    # print every p-value, so a negative level is allowed; above 1 is not.
+    # print all p-values, so a negative level is allowed; above 1 is not.
     levels = np.atleast_1d(np.asarray(sig_level, dtype=float))
     if levels.size not in (1, 3) or np.any(~np.isfinite(levels)) \
             or np.any(levels > 1):
         raise ValueError("sig_level must be one probability, or three for "
                          "insig='label_sig', each at most 1 (a negative "
-                         "value marks every cell significant); got %r"
+                         "value marks all cells significant); got %r"
                          % (sig_level,))
 
     for name, value in (("win_asp", win_asp), ("cl_ratio", cl_ratio),
@@ -205,8 +205,8 @@ def _validate_inputs(corr, order, addrect, col_lim, tl_pos, cl_pos, sig_level,
             raise ValueError("%s must have the shape of corr, %s; got %s"
                              % (name, corr.shape, shape))
         if np.any(np.isnan(values) & ~np.isnan(corr)):
-            raise ValueError("%s has NaN where corr has a value; every drawn "
-                             "cell needs a value in %s" % (name, name))
+            raise ValueError("%s has NaN where corr has a value; the cells "
+                             "that are shown need a value in %s" % (name, name))
         drawn = values[~np.isnan(corr)]
         if not np.all(np.isfinite(drawn)):
             raise ValueError("%s has an infinite value where corr has a "
@@ -352,8 +352,8 @@ def corrplot(
 ) -> CorrplotResult:
     """Draw a correlation matrix.
 
-    R equivalent: ``corrplot(corr, method, type, ...)``. Every R argument is
-    present under the same name with dots replaced by underscores, followed by
+    R equivalent: ``corrplot(corr, method, type, ...)``. All R arguments are
+    present under their R names with dots replaced by underscores, followed by
     six Python-only arguments. ``ax``, ``figsize``, ``pointsize``,
     ``font_family`` and ``eigen_sign`` stand in for R's device and ``par()``
     settings; ``tl_srt_row`` turns the row labels, which R keeps horizontal.
@@ -488,7 +488,7 @@ def corrplot(
     pointsize
         Device point size that ``cex = 1`` refers to, as in R's ``ps``.
     font_family
-        Font family or list of families for every string drawn. Defaults to a
+        Font family or list of families for all text in the plot. Defaults to a
         Helvetica-metric stack, which is what R's device measures with, so
         the label margins stay close to R's; the exact text extent depends
         on the installed font.
@@ -580,7 +580,7 @@ def corrplot(
         if is_corr:
             col_lim = (-1.0, 1.0)
         elif finite.size == 0:
-            raise ValueError("every value of corr is NaN; with is_corr=False "
+            raise ValueError("all values of corr are NaN; with is_corr=False "
                              "give col_lim=(low, high)")
         else:
             col_lim = (float(finite.min()), float(finite.max()))
@@ -607,7 +607,7 @@ def corrplot(
                              "matrix, [%g, %g]" % (col_lim, c_min, c_max))
         if col_lim[1] <= col_lim[0]:
             # a constant matrix with no col_lim lands here
-            raise ValueError("the matrix is constant (every value is %g); "
+            raise ValueError("the matrix is constant (all values are %g); "
                              "give col_lim=(low, high) with low < high so "
                              "that the colors have a scale" % c_min)
         if c_max > c_min and (col_lim[1] - col_lim[0]) / (c_max - c_min) > 2:
@@ -762,7 +762,7 @@ def corrplot(
         """R's ``plot.window(xlim, ylim, asp = win_asp)``.
 
         R keeps the plot region fixed and widens whichever coordinate range is
-        relatively smaller until the aspect holds, so the plot fills the
+        relatively smaller until the aspect ratio is met, so the plot fills the
         device. matplotlib's default is the opposite, shrinking the axes box
         and leaving the limits alone, which puts the same content in a smaller
         area. Expanding the limits here reproduces R's placement.

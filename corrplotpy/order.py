@@ -63,7 +63,7 @@ def _as_dist(corr: np.ndarray) -> np.ndarray:
 def _require_symmetric(corr: np.ndarray, what: str) -> None:
     """AOE and FPC use eigen(corr), which R only defines for a symmetric
     real matrix; an asymmetric one makes R's eigen() return complex
-    vectors. The port refuses it rather than symmetrizing silently."""
+    vectors. corrplotpy raises an error instead of symmetrizing the matrix."""
     if corr.shape[0] != corr.shape[1]:
         raise ValueError("%s requires a square matrix; got shape %s"
                          % (what, corr.shape))
@@ -109,7 +109,7 @@ def _eigen_vectors(corr: np.ndarray, eigen_sign: str = "lapack") -> np.ndarray:
 
     An eigenvector is only defined up to its sign, and LAPACK does not fix
     one, so R's own AOE and FPC orders depend on the LAPACK build R was
-    compiled against. ``eigen_sign`` chooses what to do about that:
+    compiled against. ``eigen_sign`` selects the sign convention:
 
     ``'lapack'``
         Take the signs LAPACK returns, which is what R does. Matches R on the

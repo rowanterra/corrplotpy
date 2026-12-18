@@ -1,6 +1,6 @@
 """A thin R base-graphics layer on top of matplotlib.
 
-corrplot is written against R's base graphics: ``symbols()``, ``segments()``,
+corrplot is written for R's base graphics: ``symbols()``, ``segments()``,
 ``rect()``, ``polygon()``, ``text()`` and ``strwidth()``, all in user
 coordinates with ``asp = 1``. Porting the drawing code becomes mechanical once
 those calls exist in Python, so this module provides them with R's semantics:
@@ -133,7 +133,7 @@ class RCanvas:
         self._renderer = None
         # R's base graphics is a painter's model: later calls cover earlier
         # ones. matplotlib sorts by zorder first and insertion order second,
-        # so every artist gets its own increasing zorder. The counter lives on
+        # so each artist gets its own increasing zorder. The counter lives on
         # the axes, not the canvas, so a second corrplot drawn with add=True
         # keeps painting on top instead of restarting underneath.
         if not hasattr(ax, "_corrplotpy_zorder"):
@@ -557,7 +557,7 @@ def r_label(value) -> str:
     R converts a numeric label with up to 15 significant digits and no
     trailing zeros, so ``-1`` prints as "-1" and not "-1.0", and ``0`` as "0"
     and not "0.0". Python's ``str()`` does the opposite for floats, which
-    shows up on every color legend.
+    shows up on all color legends.
     """
     if isinstance(value, str):
         return value

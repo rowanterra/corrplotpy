@@ -125,7 +125,7 @@ with R within the tolerances the Verification section reports. The one change
 in syntax is that a dot in an R argument name is replaced with an underscore
 in the Python implementation. [The comparison document](docs/comparison.html)
 has a style builder that writes the Python code or the R code for a plot and
-shows every example of the `corrplot` vignette in Python and in R.
+shows the examples of the `corrplot` vignette in Python and in R.
 
 `corrplot` displays a correlation matrix with approximately 50 parameters,
 seven symbols, four reordering algorithms, and a significance test in each
@@ -139,8 +139,8 @@ follows the R argument list or reports agreement with R output, so switching
 an analysis pipeline from R to Python has required writing the plot again,
 and the new plot did not have the same formatting.
 
-Every example in [the comparison document](docs/comparison.html) was run in
-both languages at the same figure size, 7 by 7 inches at 100 dpi with a 12
+The examples in [the comparison document](docs/comparison.html) were run in
+both languages at one figure size, 7 by 7 inches at 100 dpi with a 12
 point font. The comparison script placed the two plots side by side, added
 the labels and the divider, and reduced the combined PNG to a 192-color
 palette; neither plot was retouched or rescaled. The cell table each call
@@ -246,13 +246,13 @@ left figure and R drew the right figure.
 %s
 ## Verification
 
-Every number below comes from a file that a comparison script wrote with
+The numbers below come from files that the comparison scripts wrote with
 __R_VERSION__ and corrplot __CORRPLOT__ on __RECORDED__. The platform, locale,
 and BLAS/LAPACK libraries are in `docs/r_environment.json`, and the scripts
 stop if another corrplot version is loaded.
 
-`compare/run_vignette.py` renders each figure of the comparison document in
-both languages and compares the cell table for each example that returns one.
+`compare/run_vignette.py` renders the figures of the comparison document in
+both languages and compares the cell tables of the examples that return one.
 __VIG_COMPARED__ of the __VIG_FIGURES__ figures return a table, and
 __VIG_MATCHING__ of __VIG_COMPARED__ agree, largest difference __VIG_MAX__
 (`docs/vignette_parity.json`). The scripts do not compare the other
@@ -264,7 +264,7 @@ comes from the seriation package.
 examples: __EX_MATCHING__ of __EX_COMPARED__ agree, largest difference
 __EX_MAX__ (`docs/examples_parity.json`).
 
-`compare/compare_tests.py` runs `cor_test()` against R's `cor.test()` over
+`compare/compare_tests.py` compares `cor_test()` with R's `cor.test()` over
 __GRID_CASES__ cases: sample sizes __GRID_SIZES__, three methods, three
 alternatives, exact and asymptotic, with and without ties, with and without
 the continuity correction. __GRID_AGREE__ of __GRID_CASES__ agree within
@@ -278,13 +278,14 @@ the same default; the __DOTS__ dots arguments become explicit keywords
 
 The __TESTS__ tests in `tests/` use values recorded from R and do not need R;
 __TESTS_PASSED__ of __TESTS__ passed in the run that wrote this file.
-They cover palettes color by color, the linkages against R's leaf order,
+They cover palettes color by color, the linkages compared with R's leaf order,
 p-values and statistics from the three test methods including ties and the
 continuity correction, cell tables, symbol dimensions, input validation, the
 `save()` method, and the code the style builder generates, which one test runs
 through the package.
 
-Five details required explicit handling to agree with R.
+Agreement with R required explicit handling of palette truncation, the
+`hclust` linkages, `cor_test`, symbol geometry, and text layout.
 
 `COL2('RdBu', 200)` returns the 200 color codes that R returns because the
 port truncates each channel where R truncates it, and rounding instead would
@@ -293,7 +294,7 @@ cell for `r` takes color `min(n, floor((r + 1) / 2 * n) + 1)`.
 
 The linkages of `hclust` needed a transform. R applies the Lance-Williams
 equation to the distances for `ward.D`, `median`, and `centroid`; SciPy squares
-the distances first. corrplotpy hands SciPy the square root of the distance for
+the distances first. corrplotpy passes SciPy the square root of the distance for
 those three, which reproduces R's merge sequence on the test matrices. R
 accepts nine linkage names, of which `ward` and `ward.D` select the same
 method.
@@ -407,15 +408,15 @@ citation in the format GitHub reads. Please also cite Wei and Simko (2024) for t
 
 ## License and credit
 
-`corrplotpy` is a port of `corrplot` by Taiyun Wei and Viliam Simko (Wei & Simko, 2024b), with work
+`corrplotpy` is a port of `corrplot` by Taiyun Wei and Viliam Simko (Wei & Simko, 2024b), with contributions
 from Michael Levy, Yihui Xie, Yan Jin, Jeff Zemla, Moritz Freidank, Jun Cai,
 and Tomas Protivinsky. The R package is MIT licensed and is at
 [github.com/taiyun/corrplot](https://github.com/taiyun/corrplot). corrplotpy
 has the same license and keeps the original copyright notice with its own.
 corrplotpy is not an official part of the R package.
 
-The ellipse comes from the work of Murdoch and Chow (1996). The pie and the
-shade come from the work of Friendly (2002). The R package records the same
+The ellipse is from Murdoch and Chow (1996). The pie and the shade are from
+Friendly (2002). The R package records the same
 credit.
 
 The example data is `mtcars` (Henderson & Velleman, 1981) from R, so both
@@ -431,7 +432,7 @@ Claude (Anthropic, 2026a, 2026b), in sessions configured as Opus 5 and Fable
 """ % (func_rows, SETUP_PY, SETUP_R, n_chunks(), highlights,
        ref_items)).replace("__VERSION__", __version__)
     # The reference list is the same list as the comparison document's:
-    # every work the package and the documentation rest on.
+    # the works that the package and the documentation cite.
     text = text.replace("__REF_ITEMS__", "\n".join(
         "- %s" % r["apa"] for r in sorted(REFERENCES, key=lambda r: r["apa"])))
     for key, value in evidence().items():
@@ -445,7 +446,7 @@ PAGES = "https://rowanterra.com/corrplotpy"
 
 
 def absolute_links(text: str) -> str:
-    """Point every relative link of the README at the repository on GitHub.
+    """Point the relative links of the README at the repository on GitHub.
 
     PyPI shows the README as the project description and cannot resolve
     a relative path, so images use the raw file URL and other files the
@@ -868,19 +869,19 @@ GROUPS: list[dict[str, Any]] = [
     dict(
         title="Color and numbers",
         open=True,
-        note=("The color scale runs from -1 to +1 in every correlation "
+        note=("The color scale runs from -1 to +1 in a correlation "
               "plot. The scale is not a min-max scale of the matrix and "
               "not a z-score. With n palette colors counted from 1 as in "
               "R, the cell for r takes color number floor((r + 1) / 2 * n) "
               "+ 1, and r = 1 takes the last color, so the value 0 is the "
-              "middle color in every plot. A matrix that is not a "
+              "middle color. A matrix that is not a "
               "correlation matrix needs is_corr=False and a range in "
               "col_lim. The first row of palettes is the six diverging "
               "ColorBrewer palettes of COL2() and four perceptually "
               "uniform matplotlib colormaps, viridis, cividis, plasma, and "
               "magma. The second row is the ten sequential ColorBrewer "
-              "palettes of COL1(). Every ColorBrewer palette that corrplot "
-              "ships has the colorblind-safe flag in ColorBrewer (Harrower "
+              "palettes of COL1(). The ColorBrewer palettes in corrplot "
+              "all have the colorblind-safe flag in ColorBrewer (Harrower "
               "& Brewer, 2003), and cividis was designed for color vision "
               "deficiency (Nu\u00f1ez et al., 2018). corrplot(col='viridis') "
               "takes a matplotlib colormap by name. The reverse switch "
@@ -1253,7 +1254,7 @@ def banner_css() -> str:
 def document(embed: bool, shell: bool | None = None) -> str:
     """The comparison document.
 
-    ``embed`` puts every image inside the file as a data URI. ``shell``
+    ``embed`` puts all images inside the file as a data URI. ``shell``
     wraps the content in the doctype, head, and body; the default is the
     opposite of ``embed``, because the embedded copy is made for a host
     page that adds the shell, and ``shell=True`` with ``embed=True`` is a

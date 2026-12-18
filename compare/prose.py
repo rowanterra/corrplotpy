@@ -67,8 +67,8 @@ VERIFICATION_TEXT = (
     "plots side by side, added the labels and the divider, and reduced the "
     "combined PNG to a 192-color palette for the page; neither plot was "
     "retouched or rescaled. The table lists each comparison and the agreement or "
-    "discrepancy found. Every number in the table comes from a file that "
-    "the comparison script wrote; docs/r_environment.json records the "
+    "discrepancy found. The numbers in the table come from files that "
+    "the comparison scripts wrote; docs/r_environment.json records the "
     "platform, locale, and BLAS/LAPACK libraries."
 )
 
@@ -84,17 +84,17 @@ def verification_table(e: dict) -> list:
          "vignette does not contain" % e,
          "%(ex_matching)d of %(ex_compared)d agree; largest difference "
          "%(ex_max)s" % e),
-        ("Correlation tests", "cor_test() against R's cor.test() over "
+        ("Correlation tests", "cor_test() compared with R's cor.test() over "
          "%(grid_cases)d cases: sample sizes %(grid_sizes)s, three methods, "
          "three alternatives, exact and asymptotic, with and without ties, "
          "with and without the continuity correction" % e,
          "%(grid_agree)d of %(grid_cases)d agree within %(grid_tol)s; "
          "largest p-value difference %(grid_max_p)s" % e),
-        ("Arguments", "Every named argument of the nine R functions, read "
-         "with formals(), against the Python signature",
+        ("Arguments", "The named arguments of the nine R functions, read "
+         "with formals(), compared with the Python signatures",
          "%(arguments)d of %(arguments)d present with the same default; "
          "the %(dots)d dots arguments become keywords" % e),
-        ("Test suite", "The package against stored R output, with no R "
+        ("Test suite", "The package compared with stored R output, with no R "
          "installation", "%(tests_passed)d of %(tests)d pass" % e),
         ("Figures without a cell table", "The scripts do not compare the "
          "other %(vig_not_compared)d of the %(vig_figures)d vignette "
@@ -135,7 +135,7 @@ SECTION_PROSE = {
         "around the clusters. The hclust_method parameter selects the "
         "linkage. R accepts nine linkage names, of which ward and ward.D "
         "select the same method, and corrplotpy reproduces R's leaf sequence "
-        "for every linkage name on the test matrices.",
+        "for all nine linkage names on the test matrices.",
 
         "The AOE sequence and the FPC sequence depend on the signs of the "
         "eigenvectors, and LAPACK leaves those signs arbitrary. The same "
@@ -178,8 +178,8 @@ SECTION_PROSE = {
     "color": [
         "COL2() has six diverging palettes. COL1() has ten sequential "
         "palettes. Each function returns n colors. The two charts below show "
-        "all the palettes; the function colorlegend() draws them. For every "
-        "palette at n = 7 and n = 200, the Python hexadecimal codes agree "
+        "all the palettes; the function colorlegend() draws them. For all "
+        "16 palettes at n = 7 and n = 200, the Python hexadecimal codes agree "
         "with the codes recorded from R, color by color, which the test "
         "suite checks.",
 
@@ -277,8 +277,8 @@ FOOTER = (
     "package. corrplotpy is built on NumPy (Harris et al., 2020), SciPy "
     "(Virtanen et al., 2020), pandas (McKinney, 2010), and matplotlib "
     "(Hunter, 2007), and the comparisons ran in R (R Core Team, 2024). The "
-    "ellipse comes from the work of Murdoch and Chow (1996), and the pie "
-    "and the shade from the work of Friendly (2002). The palettes are the "
+    "ellipse is from Murdoch and Chow (1996), and the pie "
+    "and the shade are from Friendly (2002). The palettes are the "
     "ColorBrewer schemes (Harrower & Brewer, 2003). The Kendall statistic "
     "follows Kendall (1938) and the Spearman series Best and Roberts "
     "(1975). Tie corrections follow Hollander and Wolfe (1973), linkages "
@@ -375,10 +375,10 @@ GUIDE = {
         "addCoef_col='auto' selects black or white for each printed number. "
         "The renderer takes the color under the number (the symbol color "
         "when the symbol is wider than the text, the cell background "
-        "otherwise), computes the WCAG 2.1 contrast ratio against black and "
-        "against white, and selects the higher. A number on a dark "
+        "otherwise), computes the WCAG 2.1 contrast ratio with black and "
+        "with white, and selects the higher. A number on a dark "
         "cell is then white, and a number on a pale cell is black. R accepts "
-        "one color for every number.",
+        "one color for all numbers.",
 
         "With type='upper' or type='lower', R draws no cluster rectangles. "
         "corrplotpy draws the outline of the shown cells of each cluster, a "
@@ -393,7 +393,7 @@ GUIDE = {
         "vision deficiency (Nu\u00f1ez et al., 2018), and the style "
         "builder offers viridis, cividis, plasma, and magma. "
         "The colormap is sampled at 200 colors, the length of the default "
-        "palette. Every ColorBrewer palette in COL1() and COL2() has the "
+        "palette. The ColorBrewer palettes in COL1() and COL2() all have the "
         "colorblind-safe flag in ColorBrewer (Harrower & Brewer, 2003).",
 
         "With insig='label_sig', R draws the significance marks at the cell "
@@ -405,8 +405,8 @@ GUIDE = {
 
     "params": [
         "corrplot() has approximately 50 parameters. The table lists the "
-        "parameters that change the plot the most. The name of each parameter "
-        "is the R name with an underscore in the place of each dot.",
+        "parameters that change the plot the most. A parameter name "
+        "is the R name with its dots replaced by underscores.",
     ],
 
     "recipes": [
@@ -449,9 +449,9 @@ PARAM_TABLE = [
      "The position and the width of the color legend. 'r' is at the right, "
      "'b' is below, and 'n' removes it."),
     ("addCoef_col, number_cex", "None, 1",
-     "The color and the size of the correlation number in each cell. "
-     "'auto' is not in R; 'auto' selects black or white for each number, "
-     "whichever reads better on the color under the number."),
+     "The color and the size of the printed correlations. "
+     "'auto' is not in R; 'auto' selects black or white for a number, "
+     "whichever reads better on the color under it."),
     ("col_lim", "None",
      "The range that the palette covers. The color scale is fixed from -1 "
      "to +1; the scale is not a min-max scale and not a z-score. For a "

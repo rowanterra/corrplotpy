@@ -73,7 +73,7 @@ class CorrplotResult:
         """Close the matplotlib figure.
 
         ``corrplot()`` opens a figure for each call unless ``ax=`` is
-        given, and matplotlib keeps every open figure in memory. Call
+        given, and matplotlib keeps all open figures in memory. Call
         ``close()`` after ``save()`` in a loop over many plots.
         """
         import matplotlib.pyplot as plt

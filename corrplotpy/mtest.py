@@ -1,4 +1,4 @@
-"""Correlation tests over every pair of columns.
+"""Correlation tests for all pairs of columns.
 
 Port of ``R/cor-mtest.R`` from corrplot 0.95, which loops over column pairs
 calling ``stats::cor.test``. The three methods follow R's ``cor.test``:
@@ -257,7 +257,7 @@ def _alt(alternative: str) -> str:
 def cor_mtest(mat, method: str = "pearson", conf_level: float = 0.95,
               alternative: str = "two.sided", exact=None,
               continuity: bool = False) -> dict:
-    """P-values and confidence limits for every pair of columns.
+    """P-values and confidence limits for all pairs of columns.
 
     R equivalent: ``cor.mtest(mat, ...)``.
 
