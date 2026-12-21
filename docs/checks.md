@@ -1,7 +1,7 @@
 # Checks
 
 The commands below are the ones `.github/workflows/tests.yml` runs on each
-push and pull request and `.github/workflows/publish.yml` runs before an
+push to `main` and each pull request and `.github/workflows/publish.yml` runs before an
 upload to PyPI. `tests/test_parity.py::test_checks_record_matches_workflows`
 fails when a command here differs from the workflow files. The
 `paper/` folder is not in the repository, so the paper scripts are checked

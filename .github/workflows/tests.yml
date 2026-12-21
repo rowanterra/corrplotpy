@@ -1,7 +1,10 @@
 name: tests
 
+# A branch is tested once, through its pull request, so the macOS jobs do not
+# wait for a second copy of each job.
 on:
   push:
+    branches: [main]
   pull_request:
 
 # the default token can only read the repository

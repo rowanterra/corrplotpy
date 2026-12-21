@@ -382,11 +382,19 @@ def test_font_stack_prefers_helvetica_metrics():
 
 
 def test_string_widths_are_proportional_to_helvetica_metrics():
-    """R measures 'carb' at twice the width of 'W'; DejaVu Sans gives 2.2."""
+    """R measures 'carb' at twice the width of 'W'; DejaVu Sans gives 2.2.
+
+    A computer with none of the Helvetica-metric fonts, such as the ARM64
+    Linux image of GitHub, falls back to the DejaVu Sans that matplotlib
+    includes, and the wider ratio is then the expected one.
+    """
     res = corrplot(M)
     canvas = res.canvas
     ratio = canvas.strwidth("carb") / canvas.strwidth("W")
-    assert 1.9 < ratio < 2.15
+    if canvas.font_family == ["DejaVu Sans"]:
+        assert 2.15 < ratio < 2.25
+    else:
+        assert 1.9 < ratio < 2.15
 
 
 def test_aspect_expansion_fills_the_plot_region():
