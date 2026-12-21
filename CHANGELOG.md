@@ -1,5 +1,41 @@
 # Changelog
 
+## 1.0.5 (2026-12-21)
+
+### Fixed
+
+- `corrplot()` draws on the matplotlib backends that write files only (`pdf`,
+  `svg`, `ps`, `pgf`, `template`, and `cairo`) and on a `Figure` made without
+  pyplot. Each stopped with "object has no attribute 'get_renderer'". Text is
+  measured on a temporary Agg canvas, so the layout is the layout of the Agg
+  backend.
+- `corrplot()` draws on an axes in a matplotlib subfigure, and `res.fig` is
+  then the whole figure, so `save()` works.
+- `save('alpha_0.05', format='png')` writes `alpha_0.05.png`. The text after
+  the last dot was removed, and the file was `alpha_0.png`, so plots saved for
+  several values could replace one another.
+- `save('corr.PNG')` writes and returns `corr.PNG`. The extension was changed
+  to lower case, which is another file name on Linux.
+- The README stated that 252 of 253 tests passed. The missing test read the
+  README while `compare/make_docs.py` was writing the file. The document is
+  now built before the file is opened, and a failed test stops the build.
+- The README describes the alphabetical order as the code computes it: case
+  is ignored, and breaks ties only.
+- The comparison scripts write UTF-8 files with LF line endings and pass R
+  paths with forward slashes, for use on Windows.
+
+### Added
+
+- CI runs the tests on ARM64 Linux, ARM64 Windows, and Intel macOS, installs
+  the built wheel on Linux, macOS, and Windows, and draws a plot in a desktop
+  window on those three systems. The publish workflow runs the tests on Linux,
+  macOS, and Windows before an upload. The README lists the tested systems.
+- `tests/test_platforms.py`, with tests for backends, subfigures, and file
+  names.
+- `.zenodo.json`, contribution and security notes, a code of conduct, issue
+  forms, and weekly dependency updates.
+- `save()` accepts a `pathlib.Path` in its type annotation.
+
 ## 1.0.4 (2026-09-03)
 
 ### Changed

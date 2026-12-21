@@ -35,7 +35,7 @@ from .rcolors import R_COLORS
 
 __all__ = ["RCanvas", "PCH_MARKERS", "PCH_SIZE_PER_CEX",
            "R_LWD_TO_POINTS", "HELVETICA_METRIC_STACK", "FONT_ALIASES",
-           "resolve_font", "installed_families", "r_label",
+           "resolve_font", "installed_families", "r_label", "root_figure",
            "contrast_color"]
 
 # R's lwd unit is 1/96 inch; a typographic point is 1/72 inch.
@@ -151,9 +151,7 @@ class RCanvas:
     def renderer(self):
         """A renderer usable for text measurement."""
         if self._renderer is None:
-            fig = self.ax.figure
-            fig.canvas.draw()
-            self._renderer = fig.canvas.get_renderer()
+            self._renderer = _text_renderer(root_figure(self.ax.figure))
         return self._renderer
 
     def invalidate(self) -> None:
@@ -408,6 +406,36 @@ class RCanvas:
                      markerfacecolor=_col(col) if filled else "none",
                      markeredgewidth=lwd * R_LWD_TO_POINTS,
                      zorder=self._next_z() if zorder is None else zorder)
+
+
+def root_figure(fig):
+    """The figure that owns ``fig``, which is ``fig`` itself unless ``fig``
+    is a matplotlib ``SubFigure``."""
+    return getattr(fig, "figure", None) or fig
+
+
+def _text_renderer(fig):
+    """Draw ``fig`` once and return a renderer that measures its text.
+
+    The Agg canvas and the window canvases derived from it have
+    ``get_renderer()``. The canvases of the pdf, svg, ps, pgf, template, and
+    cairo backends, and the canvas of a ``Figure`` made without pyplot, do
+    not. The text is then measured on a temporary Agg canvas and the
+    figure's own canvas is put back, so each backend has the layout that
+    the Agg backend has.
+    """
+    canvas = fig.canvas
+    if hasattr(canvas, "get_renderer"):
+        canvas.draw()
+        return canvas.get_renderer()
+    from matplotlib.backends.backend_agg import FigureCanvasAgg
+
+    try:
+        agg = FigureCanvasAgg(fig)
+        agg.draw()
+        return agg.get_renderer()
+    finally:
+        fig.set_canvas(canvas)
 
 
 def installed_families() -> set:

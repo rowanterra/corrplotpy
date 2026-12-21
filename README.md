@@ -1,4 +1,4 @@
-# corrplotpy 1.0.4
+# corrplotpy 1.0.5
 
 [![PyPI version](https://img.shields.io/pypi/v/corrplotpy.svg)](https://pypi.org/project/corrplotpy/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22287087.svg)](https://doi.org/10.5281/zenodo.22287087)
@@ -48,6 +48,27 @@ installs with `pip install -e .`.
 
 Dependencies: numpy 1.24 or later, scipy 1.10 or later, pandas 2.0 or later, and
 matplotlib 3.7 or later; CI tests those floors and the current releases.
+
+### Platforms
+
+corrplotpy is Python code with no compiled part, so one wheel installs on
+Windows, macOS, and Linux. CI runs the test suite on the systems below,
+installs the built wheel on Windows, macOS, and Linux, and draws a plot in a
+desktop window on those three systems.
+
+| System | Processor | Python |
+| --- | --- | --- |
+| Linux (Ubuntu) | x86-64 | 3.10 to 3.14 |
+| Linux (Ubuntu) | ARM64 | 3.14 |
+| macOS | Apple silicon | 3.10 and 3.14 |
+| macOS | Intel | 3.14 |
+| Windows | x86-64 | 3.10 and 3.14 |
+| Windows | ARM64 | 3.14 |
+
+A computer without a display needs no setting, because the plot is drawn by
+the matplotlib backend that is active, including the file-only backends
+`agg`, `pdf`, `svg`, and `ps`. The figure can differ slightly between systems
+because the installed fonts differ (see Differences from R).
 
 ## Translating R code
 
@@ -300,14 +321,14 @@ corrplot(10*abs(M2), is.corr = FALSE, col.lim = c(0, 10), tl.cex = 1.5)
 ## Verification
 
 The numbers below come from files that the comparison scripts wrote with
-R version 4.3.3 and corrplot 0.95 on 2026-09-03. The platform, locale,
+R version 4.3.3 and corrplot 0.95 on 2026-12-21. The platform, locale,
 and BLAS/LAPACK libraries are in `docs/r_environment.json`, and the scripts
 stop if another corrplot version is loaded.
 
 `compare/run_vignette.py` renders the figures of the comparison document in
 both languages and compares the cell tables of the examples that return one.
 32 of the 40 figures return a table, and
-32 of 32 agree, largest difference 5.1e-15
+32 of 32 agree, largest difference 5.2e-15
 (`docs/vignette_parity.json`). The scripts do not compare the other
 8 figures. Six end in a legend, rectangles, or text drawn
 on an existing plot and return no table, and the ordering of the other two
@@ -329,8 +350,8 @@ it with the Python signature: 90 named arguments, all present with
 the same default; the 5 dots arguments become explicit keywords
 (`docs/api_mapping.md`).
 
-The 253 tests in `tests/` use values recorded from R and do not need R;
-252 of 253 passed in the run that wrote this file.
+The 276 tests in `tests/` use values recorded from R and do not need R;
+276 of 276 passed in the run that wrote this file.
 They cover palettes color by color, the linkages compared with R's leaf order,
 p-values and statistics from the three test methods including ties and the
 continuity correction, cell tables, symbol dimensions, input validation, the
@@ -394,8 +415,8 @@ argument value from a prefix, where R's `match.arg` accepts `'ell'` for
 `method='ellipse'` is spelled out.
 
 `corrMatOrder` always returns zero-based positions. For `order='alphabet'`, R
-returns names. The alphabetical order follows Python's string comparison; R's
-follows the locale.
+returns names. The alphabetical order ignores case and uses case only to
+break ties, on every system. The order in R follows the locale.
 
 Text layout depends on the installed fonts. corrplotpy prefers a font with
 Helvetica metrics and takes the first it finds from Nimbus Sans, Helvetica,
@@ -415,6 +436,7 @@ of the comparison document.
 ```
 python compare/run_vignette.py     # make the figures of the document
 python compare/compare_values.py   # compare the second example set
+python compare/compare_tests.py    # compare cor_test() with cor.test()
 python compare/check_api.py --markdown docs/api_mapping.md
 python compare/make_docs.py        # make this file and the document
 pytest                             # R is not necessary
@@ -423,7 +445,7 @@ pytest                             # R is not necessary
 ## Releasing
 
 Run `python compare/bump_version.py X.Y.Z`, which writes the version into
-`corrplotpy/__init__.py`, `CITATION.cff`, the paper's citation, and a new
+`corrplotpy/__init__.py`, `CITATION.cff`, `README.md`, the paper's citation, and a new
 section of `CHANGELOG.md`, then write the changelog entry and rerun the
 three comparison scripts with R so that the recorded evidence names the new
 version. Run `python compare/make_docs.py` and publish a GitHub release
@@ -433,7 +455,7 @@ from the package version. The `publish` workflow runs the checks in
 [docs/checks.md](https://github.com/rowanterra/corrplotpy/blob/main/docs/checks.md), builds the wheel and the sdist, and
 uploads them to PyPI through trusted publishing, so no token is stored in
 the repository. Zenodo archives the same release and assigns a version DOI
-under the concept DOI in the citation. The sdist contains the package and the tests but not `docs/` or
+under the concept DOI in the citation, with the metadata in `.zenodo.json`. The sdist contains the package and the tests but not `docs/` or
 `compare/`, so the tests that read the comparison assets skip there.
 [THIRD_PARTY_NOTICES.md](https://github.com/rowanterra/corrplotpy/blob/main/THIRD_PARTY_NOTICES.md) has the notices for the
 stylesheet of the comparison document.
@@ -441,7 +463,7 @@ stylesheet of the comparison document.
 ## Citation
 
 Terra, R. R. (2026). corrplotpy: Visualization of a correlation matrix in
-Python with a style builder (Version 1.0.4) [Computer software].
+Python with a style builder (Version 1.0.5) [Computer software].
 Zenodo. https://doi.org/10.5281/zenodo.22287087
 
 ```bibtex
@@ -449,7 +471,7 @@ Zenodo. https://doi.org/10.5281/zenodo.22287087
   title  = {corrplotpy: Visualization of a Correlation Matrix in Python with a Style Builder},
   author = {Rowan R. Terra},
   year   = {2026},
-  note   = {Version 1.0.4},
+  note   = {Version 1.0.5},
   doi    = {10.5281/zenodo.22287087},
   url    = {https://github.com/rowanterra/corrplotpy}
 }

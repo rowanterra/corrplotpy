@@ -1,0 +1,27 @@
+name: Bug report
+description: A plot is wrong, differs from R, or stops with an error.
+labels: [bug]
+body:
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      description: The output of `python -c "import sys, platform, matplotlib, corrplotpy; print(corrplotpy.__version__, matplotlib.__version__, matplotlib.get_backend(), sys.version, platform.platform())"`
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Code that shows the problem
+      description: The shortest code that shows the problem, with `mtcars()` or a small matrix as the data.
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result and expected result
+      description: The full error message, or the plot. For a difference from R, the R code and the R plot as well.
+    validations:
+      required: true

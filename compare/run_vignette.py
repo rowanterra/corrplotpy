@@ -172,7 +172,7 @@ def write_r_script(path: str, outdir: str, shared: str) -> None:
             lines.append("write.csv(res$corrPos, '%s/%s_r.csv', row.names = FALSE)"
                          % (outdir, chunk["id"]))
         lines.append("invisible(dev.off())")
-    with open(path, "w", encoding="utf-8") as fh:
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write("\n".join(lines) + "\n")
 
 
@@ -267,8 +267,10 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--outdir", default="docs/vig")
     args = ap.parse_args()
-    outdir = os.path.abspath(args.outdir)
-    shared = os.path.join(outdir, "shared")
+    # R reads a backslash in a string as an escape, so the paths that go into
+    # the R script have forward slashes on Windows as well
+    outdir = os.path.abspath(args.outdir).replace(os.sep, "/")
+    shared = outdir + "/shared"
     os.makedirs(shared, exist_ok=True)
 
     script = os.path.join(outdir, "_vignette.R")
@@ -286,7 +288,7 @@ def main() -> None:
 
     # the machine-readable summary the documentation reads
     summary_path = os.path.join(os.path.dirname(outdir), "vignette_parity.json")
-    with open(summary_path, "w", encoding="utf-8") as fh:
+    with open(summary_path, "w", encoding="utf-8", newline="\n") as fh:
         json.dump({
             "figures": int(len(table)),
             "compared": int(len(checked)),

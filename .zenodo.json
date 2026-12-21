@@ -1,0 +1,22 @@
+{
+  "upload_type": "software",
+  "title": "corrplotpy: Visualization of a Correlation Matrix in Python with a Style Builder",
+  "description": "<p>corrplotpy is a Python port of the R package corrplot 0.95. corrplotpy has the nine corrplot entry points together with Python helpers, and for the examples in the repository at https://github.com/rowanterra/corrplotpy corrplotpy reproduces the drawing sequence, colors, symbol geometry, and p-values of the R package within the tolerances the documentation reports. A dot in an R argument name is replaced with an underscore in the Python implementation. corrplotpy runs on Windows, macOS, and Linux.</p>",
+  "creators": [
+    {
+      "name": "Terra, Rowan R.",
+      "orcid": "0009-0001-3890-705X"
+    }
+  ],
+  "access_right": "open",
+  "license": "mit",
+  "language": "eng",
+  "notes": "If you use corrplotpy, cite this software. Please also cite Wei and Simko (2024) for the R package where applicable.",
+  "keywords": [
+    "correlation matrix",
+    "corrplot",
+    "matplotlib",
+    "visualization",
+    "R"
+  ]
+}

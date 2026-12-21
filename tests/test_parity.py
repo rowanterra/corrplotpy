@@ -382,11 +382,19 @@ def test_font_stack_prefers_helvetica_metrics():
 
 
 def test_string_widths_are_proportional_to_helvetica_metrics():
-    """R measures 'carb' at twice the width of 'W'; DejaVu Sans gives 2.2."""
+    """R measures 'carb' at twice the width of 'W'; DejaVu Sans gives 2.2.
+
+    A computer with none of the Helvetica-metric fonts, such as the ARM64
+    Linux image of GitHub, falls back to the DejaVu Sans that matplotlib
+    includes, and the wider ratio is then the expected one.
+    """
     res = corrplot(M)
     canvas = res.canvas
     ratio = canvas.strwidth("carb") / canvas.strwidth("W")
-    assert 1.9 < ratio < 2.15
+    if canvas.font_family == ["DejaVu Sans"]:
+        assert 2.15 < ratio < 2.25
+    else:
+        assert 1.9 < ratio < 2.15
 
 
 def test_aspect_expansion_fills_the_plot_region():
@@ -435,7 +443,8 @@ def test_save_takes_the_format_from_the_argument(tmp_path):
     res = corrplot(M)
     out = res.save(str(tmp_path / "corr.png"), format="svg")
     assert out.endswith(".svg")
-    assert open(out).read(5) == "<?xml"
+    with open(out, encoding="utf-8") as fh:
+        assert fh.read(5) == "<?xml"
 
 
 def test_save_utc_name_adds_the_time_and_never_overwrites(tmp_path):
@@ -1221,3 +1230,21 @@ def test_checks_record_matches_workflows():
     assert len(commands) >= 10
     for command in commands:
         assert command in yaml, "not in a workflow: %s" % command
+
+
+def test_zenodo_metadata_agrees_with_the_citation_file():
+    """Zenodo reads .zenodo.json and then ignores CITATION.cff, so the title,
+    keywords, and author identifier are stated in both files."""
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    record = os.path.join(root, ".zenodo.json")
+    if not os.path.exists(record):
+        pytest.skip("the repository files are not in the source distribution")
+    with open(record, encoding="utf-8") as fh:
+        zenodo = json.load(fh)
+    with open(os.path.join(root, "CITATION.cff"), encoding="utf-8") as fh:
+        cff = fh.read()
+    assert zenodo["title"] in cff
+    for creator in zenodo["creators"]:
+        assert creator["orcid"] in cff
+    for keyword in zenodo["keywords"]:
+        assert "  - %s\n" % keyword in cff

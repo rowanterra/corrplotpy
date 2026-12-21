@@ -103,7 +103,7 @@ def run_r(cases: pd.DataFrame, data: pd.DataFrame) -> dict:
                                ("cases.csv", "data.csv", "run.R"))
         cases.to_csv(cpath, index=False)
         data.to_csv(dpath, index=False, float_format="%.17g")
-        with open(spath, "w", encoding="utf-8") as fh:
+        with open(spath, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(R_SCRIPT)
         out = subprocess.run(["Rscript", spath, cpath, dpath],
                              capture_output=True, text=True, check=True)
@@ -160,7 +160,7 @@ def main() -> None:
     cases, data = build_cases()
     summary = compare(cases, data, run_r(cases, data))
     os.makedirs(os.path.dirname(os.path.abspath(args.out)) or ".", exist_ok=True)
-    with open(args.out, "w", encoding="utf-8") as fh:
+    with open(args.out, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(summary, fh, indent=1, allow_nan=False)
     print("cases: %d | max |dp|: %.3g | max |dstat|: %.3g | max |dest|: %.3g"
           % (summary["cases"], summary["max_abs_diff_p"],
