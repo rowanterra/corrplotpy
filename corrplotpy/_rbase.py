@@ -23,6 +23,7 @@ Nothing here is corrplot-specific.
 from __future__ import annotations
 
 import math
+from functools import lru_cache
 from typing import Any
 
 import matplotlib.colors as mcolors
@@ -445,13 +446,45 @@ def installed_families() -> set:
     return {f.name for f in fm.fontManager.ttflist}
 
 
+@lru_cache(maxsize=None)
+def _draws_small_text(family: str, hinting: str) -> bool:
+    """Whether matplotlib can draw ``family`` at small sizes.
+
+    matplotlib 3.11 stops with "failed to load glyph" for small text in the
+    Helvetica of macOS (https://github.com/matplotlib/matplotlib/issues/32650).
+    The test loads the letters and digits at 4 to 24 pixels, so a matplotlib
+    release without the error uses the font again. ``hinting`` is the value
+    of ``rcParams['text.hinting']`` and is part of the cache key, because the
+    hinting mode decides how a glyph is loaded.
+    """
+    from matplotlib.backends.backend_agg import get_hinting_flag
+    from matplotlib.font_manager import FontProperties, findfont, get_font
+
+    text = "".join(chr(code) for code in range(33, 127))
+    for weight, style in _FONTS.values():
+        prop = FontProperties(family=[family], weight=weight)
+        prop.set_style(style)  # type: ignore[arg-type]
+        path = findfont(prop)
+        font = get_font(path)
+        for half_pixels in range(8, 49):
+            font.clear()
+            font.set_size(half_pixels / 2.0, 72)
+            try:
+                font.set_text(text, 0.0, flags=get_hinting_flag())
+            except RuntimeError:
+                return False
+    return True
+
+
 def resolve_font(font_family=None, warn: bool = True) -> list:
     """Turn a font request into a list of families that are installed.
 
     A name with a known metric-compatible substitute (Arial, Calibri, Times
     New Roman and others) expands to that substitute list first. Families that
     the computer does not have are then removed, because matplotlib logs a
-    warning for each missing family once for each text object.
+    warning for each missing family once for each text object. Helvetica is
+    also removed when matplotlib cannot draw it at small sizes, which happens
+    on macOS, and Arial, which has the same metrics, takes its place.
 
     Parameters
     ----------
@@ -489,6 +522,11 @@ def resolve_font(font_family=None, warn: bool = True) -> list:
                     stack.append(candidate)
 
     available = installed_families()
+    if "Helvetica" in available and "Helvetica" in stack:
+        from matplotlib import rcParams
+
+        if not _draws_small_text("Helvetica", str(rcParams["text.hinting"])):
+            available = available - {"Helvetica"}
     found = [name for name in stack if name in available]
 
     if not found:
@@ -496,7 +534,8 @@ def resolve_font(font_family=None, warn: bool = True) -> list:
     if warn and asked is not None and asked not in available:
         import warnings
 
-        warnings.warn("font family %r is not installed; %r is used instead"
+        warnings.warn("font family %r is not installed, or matplotlib cannot "
+                      "draw it at small sizes; %r is used instead"
                       % (asked, found[0] if found else "the default"),
                       stacklevel=3)
     return found or list(stack)

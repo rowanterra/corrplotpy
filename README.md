@@ -350,8 +350,8 @@ it with the Python signature: 90 named arguments, all present with
 the same default; the 5 dots arguments become explicit keywords
 (`docs/api_mapping.md`).
 
-The 276 tests in `tests/` use values recorded from R and do not need R;
-276 of 276 passed in the run that wrote this file.
+The 279 tests in `tests/` use values recorded from R and do not need R;
+279 of 279 passed in the run that wrote this file.
 They cover palettes color by color, the linkages compared with R's leaf order,
 p-values and statistics from the three test methods including ties and the
 continuity correction, cell tables, symbol dimensions, input validation, the
@@ -422,7 +422,11 @@ Text layout depends on the installed fonts. corrplotpy prefers a font with
 Helvetica metrics and takes the first it finds from Nimbus Sans, Helvetica,
 Arial, Liberation Sans, and FreeSans. Without one of those it falls back to an
 installed sans-serif font, usually DejaVu Sans, which is wider, so the space
-around the labels changes.
+around the labels changes. matplotlib 3.11 stops with an error for small text
+in the Helvetica of macOS
+([matplotlib issue 32650](https://github.com/matplotlib/matplotlib/issues/32650)),
+so corrplotpy tests the font first and uses Arial, which has the same metrics,
+where the error occurs.
 
 R's `pch` symbols are drawn with the nearest matplotlib marker, and text with
 an `adj` value other than 0, 0.5, and 1 is centered. Both are close

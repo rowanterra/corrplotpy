@@ -369,7 +369,11 @@ Text layout depends on the installed fonts. corrplotpy prefers a font with
 Helvetica metrics and takes the first it finds from Nimbus Sans, Helvetica,
 Arial, Liberation Sans, and FreeSans. Without one of those it falls back to an
 installed sans-serif font, usually DejaVu Sans, which is wider, so the space
-around the labels changes.
+around the labels changes. matplotlib 3.11 stops with an error for small text
+in the Helvetica of macOS
+([matplotlib issue 32650](https://github.com/matplotlib/matplotlib/issues/32650)),
+so corrplotpy tests the font first and uses Arial, which has the same metrics,
+where the error occurs.
 
 R's `pch` symbols are drawn with the nearest matplotlib marker, and text with
 an `adj` value other than 0, 0.5, and 1 is centered. Both are close
