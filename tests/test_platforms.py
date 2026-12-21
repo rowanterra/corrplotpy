@@ -6,6 +6,7 @@ CI runs these tests on Windows, macOS, and Linux.
 from __future__ import annotations
 
 import os
+import warnings
 
 import matplotlib
 import numpy as np
@@ -18,7 +19,7 @@ from matplotlib.backend_bases import FigureCanvasBase
 from matplotlib.backends import backend_agg, backend_pdf, backend_ps, backend_svg, backend_template
 from matplotlib.figure import Figure
 
-from corrplotpy import corrplot, corrplot_mixed, mtcars
+from corrplotpy import _rbase, corrplot, corrplot_mixed, mtcars
 
 M = mtcars().corr()
 
@@ -51,6 +52,9 @@ def test_file_only_backends_draw_the_agg_layout(backend, tmp_path):
         out = res.save(str(tmp_path / "corr.png"))
         assert os.path.getsize(out) > 0
         assert res.fig.canvas is canvas
+        # the extension of another format is replaced on every backend
+        out = res.save(str(tmp_path / "replaced.png"), format="pdf")
+        assert os.path.basename(out) == "replaced.pdf"
     finally:
         plt.switch_backend(before)
 
@@ -82,6 +86,32 @@ def test_corrplot_draws_in_a_subfigure(tmp_path):
     np.testing.assert_allclose(limits(res.ax), limits(corrplot(M).ax))
     assert res.fig is fig
     assert os.path.getsize(res.save(str(tmp_path / "two.png"))) > 0
+
+
+# ----------------------------------------------------------------------
+# fonts
+# ----------------------------------------------------------------------
+@pytest.mark.parametrize("font_family", [None, "Helvetica"])
+def test_small_text_draws_at_low_resolution(font_family, tmp_path):
+    """matplotlib 3.11 cannot load small glyphs of the macOS Helvetica."""
+    with warnings.catch_warnings():
+        # Helvetica is not installed on every system
+        warnings.simplefilter("ignore", UserWarning)
+        res = corrplot(M, tl_cex=0.6, cl_cex=0.5, addCoef_col="black",
+                       number_cex=0.5, font_family=font_family)
+    for dpi in range(40, 121, 8):
+        assert os.path.getsize(res.save(tmp_path / "small.png", dpi=dpi)) > 0
+
+
+def test_arial_replaces_a_helvetica_that_cannot_be_drawn(monkeypatch):
+    monkeypatch.setattr(_rbase, "installed_families",
+                        lambda: {"Helvetica", "Arial", "DejaVu Sans"})
+    monkeypatch.setattr(_rbase, "_draws_small_text", lambda *args: True)
+    assert _rbase.resolve_font()[0] == "Helvetica"
+    monkeypatch.setattr(_rbase, "_draws_small_text", lambda *args: False)
+    assert _rbase.resolve_font()[0] == "Arial"
+    with pytest.warns(UserWarning, match="'Arial' is used instead"):
+        assert _rbase.resolve_font("Helvetica")[0] == "Arial"
 
 
 # ----------------------------------------------------------------------

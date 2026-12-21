@@ -14,6 +14,9 @@
 - `save('alpha_0.05', format='png')` writes `alpha_0.05.png`. The text after
   the last dot was removed, and the file was `alpha_0.png`, so plots saved for
   several values could replace one another.
+- Small text on macOS draws in Arial when matplotlib cannot draw it in
+  Helvetica. matplotlib 3.11 stops with "failed to load glyph"
+  (matplotlib issue 32650), so `save()` at a low resolution failed.
 - `save('corr.PNG')` writes and returns `corr.PNG`. The extension was changed
   to lower case, which is another file name on Linux.
 - The README stated that 252 of 253 tests passed. The missing test read the

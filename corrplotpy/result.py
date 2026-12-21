@@ -135,6 +135,8 @@ class CorrplotResult:
         >>> res.save('corr.png', dpi=300, transparent=True)  # doctest: +SKIP
         'corr.png'
         """
+        from matplotlib.backend_bases import FigureCanvasBase
+
         path = os.fspath(path)
         stem, ext = os.path.splitext(path)
         suffix = ext.lstrip(".")
@@ -146,7 +148,9 @@ class CorrplotResult:
         else:
             format = format.lstrip(".").lower()
             if suffix.lower() != format:
-                if suffix.lower() not in self.fig.canvas.get_supported_filetypes():
+                # the formats of matplotlib, not those of the active backend:
+                # the canvas of the pdf backend lists pdf only
+                if suffix.lower() not in FigureCanvasBase.filetypes:
                     stem = path
                 suffix = format
         old_size = tuple(self.fig.get_size_inches())
