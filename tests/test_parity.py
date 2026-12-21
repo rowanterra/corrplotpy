@@ -435,7 +435,8 @@ def test_save_takes_the_format_from_the_argument(tmp_path):
     res = corrplot(M)
     out = res.save(str(tmp_path / "corr.png"), format="svg")
     assert out.endswith(".svg")
-    assert open(out).read(5) == "<?xml"
+    with open(out, encoding="utf-8") as fh:
+        assert fh.read(5) == "<?xml"
 
 
 def test_save_utc_name_adds_the_time_and_never_overwrites(tmp_path):
@@ -1221,3 +1222,21 @@ def test_checks_record_matches_workflows():
     assert len(commands) >= 10
     for command in commands:
         assert command in yaml, "not in a workflow: %s" % command
+
+
+def test_zenodo_metadata_agrees_with_the_citation_file():
+    """Zenodo reads .zenodo.json and then ignores CITATION.cff, so the title,
+    keywords, and author identifier are stated in both files."""
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    record = os.path.join(root, ".zenodo.json")
+    if not os.path.exists(record):
+        pytest.skip("the repository files are not in the source distribution")
+    with open(record, encoding="utf-8") as fh:
+        zenodo = json.load(fh)
+    with open(os.path.join(root, "CITATION.cff"), encoding="utf-8") as fh:
+        cff = fh.read()
+    assert zenodo["title"] in cff
+    for creator in zenodo["creators"]:
+        assert creator["orcid"] in cff
+    for keyword in zenodo["keywords"]:
+        assert "  - %s\n" % keyword in cff

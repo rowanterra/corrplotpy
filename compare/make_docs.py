@@ -160,6 +160,27 @@ installs with `pip install -e .`.
 Dependencies: numpy 1.24 or later, scipy 1.10 or later, pandas 2.0 or later, and
 matplotlib 3.7 or later; CI tests those floors and the current releases.
 
+### Platforms
+
+corrplotpy is Python code with no compiled part, so one wheel installs on
+Windows, macOS, and Linux. CI runs the test suite on the systems below,
+installs the built wheel on Windows, macOS, and Linux, and draws a plot in a
+desktop window on those three systems.
+
+| System | Processor | Python |
+| --- | --- | --- |
+| Linux (Ubuntu) | x86-64 | 3.10 to 3.14 |
+| Linux (Ubuntu) | ARM64 | 3.14 |
+| macOS | Apple silicon | 3.10 and 3.14 |
+| macOS | Intel | 3.14 |
+| Windows | x86-64 | 3.10 and 3.14 |
+| Windows | ARM64 | 3.14 |
+
+A computer without a display needs no setting, because the plot is drawn by
+the matplotlib backend that is active, including the file-only backends
+`agg`, `pdf`, `svg`, and `ps`. The figure can differ slightly between systems
+because the installed fonts differ (see Differences from R).
+
 ## Translating R code
 
 Replace each dot in an argument name with an underscore.
@@ -341,8 +362,8 @@ argument value from a prefix, where R's `match.arg` accepts `'ell'` for
 `method='ellipse'` is spelled out.
 
 `corrMatOrder` always returns zero-based positions. For `order='alphabet'`, R
-returns names. The alphabetical order follows Python's string comparison; R's
-follows the locale.
+returns names. The alphabetical order ignores case and uses case only to
+break ties, on every system. The order in R follows the locale.
 
 Text layout depends on the installed fonts. corrplotpy prefers a font with
 Helvetica metrics and takes the first it finds from Nimbus Sans, Helvetica,
@@ -362,6 +383,7 @@ of the comparison document.
 ```
 python compare/run_vignette.py     # make the figures of the document
 python compare/compare_values.py   # compare the second example set
+python compare/compare_tests.py    # compare cor_test() with cor.test()
 python compare/check_api.py --markdown docs/api_mapping.md
 python compare/make_docs.py        # make this file and the document
 pytest                             # R is not necessary
@@ -370,7 +392,7 @@ pytest                             # R is not necessary
 ## Releasing
 
 Run `python compare/bump_version.py X.Y.Z`, which writes the version into
-`corrplotpy/__init__.py`, `CITATION.cff`, the paper's citation, and a new
+`corrplotpy/__init__.py`, `CITATION.cff`, `README.md`, the paper's citation, and a new
 section of `CHANGELOG.md`, then write the changelog entry and rerun the
 three comparison scripts with R so that the recorded evidence names the new
 version. Run `python compare/make_docs.py` and publish a GitHub release
@@ -380,7 +402,7 @@ from the package version. The `publish` workflow runs the checks in
 [docs/checks.md](docs/checks.md), builds the wheel and the sdist, and
 uploads them to PyPI through trusted publishing, so no token is stored in
 the repository. Zenodo archives the same release and assigns a version DOI
-under the concept DOI in the citation. The sdist contains the package and the tests but not `docs/` or
+under the concept DOI in the citation, with the metadata in `.zenodo.json`. The sdist contains the package and the tests but not `docs/` or
 `compare/`, so the tests that read the comparison assets skip there.
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) has the notices for the
 stylesheet of the comparison document.
@@ -1356,22 +1378,25 @@ def main() -> None:
                          "web site")
     cli = ap.parse_args()
 
+    # built before the file is opened: the build runs the test suite, and one
+    # test reads README.md
+    readme_text = readme()
     readme_path = os.path.join(ROOT, "README.md")
-    with open(readme_path, "w", encoding="utf-8") as fh:
-        fh.write(readme())
+    with open(readme_path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(readme_text)
     print("written:", readme_path)
 
     doc_path = os.path.join(ROOT, "docs", "comparison.html")
-    with open(doc_path, "w", encoding="utf-8") as fh:
+    with open(doc_path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(document(embed=False))
     print("written:", doc_path)
 
     if cli.embed:
-        with open(cli.embed, "w", encoding="utf-8") as fh:
+        with open(cli.embed, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(document(embed=True))
         print("written:", cli.embed)
     if cli.standalone:
-        with open(cli.standalone, "w", encoding="utf-8") as fh:
+        with open(cli.standalone, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(document(embed=True, shell=True))
         print("written:", cli.standalone)
 

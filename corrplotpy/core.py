@@ -16,7 +16,7 @@ from typing import Any, Sequence
 
 import numpy as np
 
-from ._rbase import RCanvas, contrast_color
+from ._rbase import RCanvas, contrast_color, root_figure
 from .colors import COL1, COL2, assign_color
 from .legend import colorlegend
 from .order import corrMatOrder
@@ -768,7 +768,10 @@ def corrplot(
         area. Expanding the limits here reproduces R's placement.
         """
         pos = ax.get_position()
-        fw, fh = ax.figure.get_size_inches()
+        # a subfigure has no get_size_inches(); the box in pixels divided
+        # by the resolution is the size in inches for a figure as well
+        box, dpi = ax.figure.bbox, root_figure(ax.figure).dpi
+        fw, fh = box.width / dpi, box.height / dpi
         w_in, h_in = max(pos.width * fw, 1e-6), max(pos.height * fh, 1e-6)
         dx, dy = xlim[1] - xlim[0], ylim[1] - ylim[0]
         # user units per inch along x, large enough for both ranges to fit
@@ -1127,7 +1130,7 @@ def corrplot(
         # line above the axes and overlaps the empty strip above the labels,
         # which is where R puts it with mar = c(0, 0, 1, 0).
         csi = _CSI_AT_PS12 * (pointsize / 12.0)
-        fig_h = fig.get_size_inches()[1]
+        fig_h = fig.bbox.height / root_figure(fig).dpi
         band = mar[2] * csi / fig_h
         if mar[2] == 0 and not add:
             warnings.warn("title needs a top margin; the default mar puts it "
@@ -1161,7 +1164,8 @@ def corrplot(
         corrPos["p.value"] = pNew
 
     return CorrplotResult(corr=corr, rownames=rownames, colnames=colnames,
-                          corrPos=corrPos, arg={"type": type}, fig=fig, ax=ax,
+                          corrPos=corrPos, arg={"type": type},
+                          fig=root_figure(fig), ax=ax,
                           canvas=canvas, order=ord_)
 
 

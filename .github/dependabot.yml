@@ -1,0 +1,17 @@
+# Weekly pull requests for dependency updates, including security fixes.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # the lower bounds in pyproject.toml are the versions that CI tests, so
+    # an update changes a bound only when a release is outside the range
+    versioning-strategy: increase-if-necessary

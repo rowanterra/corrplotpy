@@ -18,7 +18,16 @@ node --check compare/builder.js
 `pytest -q` runs on Python 3.10, 3.11, 3.12, 3.13, and 3.14 on Linux and
 on 3.10 and 3.14 on macOS and Windows, with the current releases of the
 dependencies. A second job runs `pytest -q` on Python 3.10 with the declared
-floors, numpy 1.24.4, scipy 1.10.1, pandas 2.0.3, and matplotlib 3.7.5.
+floors, numpy 1.24.4, scipy 1.10.1, pandas 2.0.3, and matplotlib 3.7.5. A
+third job runs `pytest -q` on Python 3.14 on ARM64 Linux, ARM64 Windows, and
+Intel macOS. The publish workflow runs the tests on Python 3.10 and 3.14 on
+Linux, macOS, and Windows before an upload.
+
+The `installed-wheel` job installs the built wheel on Linux, macOS, and
+Windows and runs the tests of the source distribution without the repository.
+The `desktop-window` job runs `compare/check_window.py`, which draws a plot in
+a window (Tk on Linux and Windows, Cocoa on macOS) and compares the layout
+with the layout of the Agg backend.
 
 The source distribution on PyPI contains the package and the tests but not
 `docs/` or `compare/`, so the tests that read the comparison assets skip

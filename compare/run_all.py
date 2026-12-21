@@ -66,7 +66,7 @@ def write_r_script(path: str, outdir: str, gvals_path: str) -> None:
         lines.append("par(xpd = TRUE)")
         lines.append(ex["r"])
         lines.append("dev.off()")
-    with open(path, "w") as fh:
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write("\n".join(lines) + "\n")
 
 
@@ -124,15 +124,17 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--outdir", default="docs/img")
     args = ap.parse_args()
-    outdir = os.path.abspath(args.outdir)
+    # R reads a backslash in a string as an escape, so the paths that go into
+    # the R script have forward slashes on Windows as well
+    outdir = os.path.abspath(args.outdir).replace(os.sep, "/")
     os.makedirs(outdir, exist_ok=True)
 
     rscript = os.path.join(outdir, "_examples.R")
-    gvals_path = os.path.join(outdir, "_g.csv")
+    gvals_path = outdir + "/_g.csv"
     write_r_script(rscript, outdir, gvals_path)
     subprocess.run(["Rscript", rscript], check=True)
 
-    with open(gvals_path) as fh:
+    with open(gvals_path, encoding="utf-8") as fh:
         rows = [line.strip() for line in fh.readlines()[1:] if line.strip()]
     gvals = [float(v) for v in rows]
 

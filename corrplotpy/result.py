@@ -36,6 +36,7 @@ class CorrplotResult:
     arg : dict
         Arguments :func:`corrplotpy.corrRect` needs, currently ``type``.
     fig : matplotlib.figure.Figure
+        The whole figure, also when ``ax`` is in a subfigure.
     ax : matplotlib.axes.Axes
     canvas : RCanvas
         The drawing surface, for text and symbols on top of the plot.
@@ -63,7 +64,7 @@ class CorrplotResult:
                                 kind="stable").reset_index(drop=True)
             self.corrPos = df
 
-    def savefig(self, path: str, **kwargs):
+    def savefig(self, path: str | os.PathLike[str], **kwargs):
         """Save the figure. ``dpi`` and other keywords go to matplotlib."""
         kwargs.setdefault("dpi", 100)
         self.fig.savefig(path, **kwargs)
@@ -79,7 +80,7 @@ class CorrplotResult:
         import matplotlib.pyplot as plt
         plt.close(self.fig)
 
-    def save(self, path: str, format: str | None = None, dpi: int = 200,
+    def save(self, path: str | os.PathLike[str], format: str | None = None, dpi: int = 200,
              size: tuple | None = None, transparent: bool = False,
              utc_name: bool = False, **kwargs) -> str:
         """Write the figure to a file.
@@ -87,10 +88,13 @@ class CorrplotResult:
         Parameters
         ----------
         path
-            Output path. The extension sets the format when ``format`` is
-            not given.
+            Output path, as a string or a ``pathlib.Path``. The extension
+            sets the format when ``format`` is not given.
         format
             ``'png'``, ``'svg'``, ``'pdf'`` or any format matplotlib writes.
+            The extension of ``path`` is replaced when it names another
+            format. Any other text after a dot is part of the name, so
+            ``save('alpha_0.05', format='png')`` writes ``alpha_0.05.png``.
         dpi
             Dots per inch. It changes the pixel count of a PNG. A vector
             format ignores it.
@@ -131,9 +135,20 @@ class CorrplotResult:
         >>> res.save('corr.png', dpi=300, transparent=True)  # doctest: +SKIP
         'corr.png'
         """
+        path = os.fspath(path)
         stem, ext = os.path.splitext(path)
+        suffix = ext.lstrip(".")
         if format is None:
-            format = ext.lstrip(".").lower() or "png"
+            # the extension stays as typed: Linux file systems distinguish
+            # corr.PNG from corr.png
+            format = suffix.lower() or "png"
+            suffix = suffix or format
+        else:
+            format = format.lstrip(".").lower()
+            if suffix.lower() != format:
+                if suffix.lower() not in self.fig.canvas.get_supported_filetypes():
+                    stem = path
+                suffix = format
         old_size = tuple(self.fig.get_size_inches())
         if size is not None:
             self.fig.set_size_inches(*size)
@@ -144,13 +159,13 @@ class CorrplotResult:
                 stamp = datetime.datetime.now(datetime.timezone.utc).strftime(
                     "%Y%m%dT%H%M%S.%fZ")
                 stem = "%s_%s" % (stem, stamp)
-                out = "%s.%s" % (stem, format)
+                out = "%s.%s" % (stem, suffix)
                 counter = 1
                 while True:
                     try:
                         fh = open(out, "xb")
                     except FileExistsError:
-                        out = "%s_%d.%s" % (stem, counter, format)
+                        out = "%s_%d.%s" % (stem, counter, suffix)
                         counter += 1
                         continue
                     try:
@@ -167,7 +182,7 @@ class CorrplotResult:
                         raise
                     break
             else:
-                out = "%s.%s" % (stem, format)
+                out = "%s.%s" % (stem, suffix)
                 self.fig.savefig(out, format=format, dpi=dpi,
                                  transparent=transparent, **kwargs)
         finally:

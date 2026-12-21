@@ -18,9 +18,9 @@ authors:
     given-names: Rowan R.
     email: rowan.r.terra@gmail.com
     orcid: 'https://orcid.org/0009-0001-3890-705X'
-version: 1.0.4
+version: 1.0.5
 doi: 10.5281/zenodo.22287087
-date-released: '2026-09-03'
+date-released: '2026-12-21'
 license: MIT
 repository-code: 'https://github.com/rowanterra/corrplotpy'
 keywords:

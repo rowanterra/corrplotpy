@@ -539,7 +539,8 @@ RECIPES = [
 
 EXPORT_TABLE = [
     ("format", "'png'", "The file format: 'png', 'svg', 'pdf', or another "
-     "format of matplotlib. The extension of the path also sets it."),
+     "format of matplotlib. The extension of the path also sets it, and a "
+     "dot elsewhere in the name, as in alpha_0.05, stays in the name."),
     ("dpi", "200", "The dots for each inch. It changes the pixel count of a "
      "PNG. A vector format does not use it."),
     ("size", "None", "The dimensions of the written image in inches as "

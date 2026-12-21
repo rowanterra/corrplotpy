@@ -50,9 +50,11 @@ def test_run() -> tuple:
                            % (out.stdout[-2000:], out.stderr[-2000:]))
     passed = int(m.group(1))
     failed = re.search(r"(\d+) failed", out.stdout)
+    if failed or out.returncode != 0:
+        raise RuntimeError("the test suite failed, so no count is written:\n%s"
+                           % out.stdout[-2000:])
     skipped = re.search(r"(\d+) skipped", out.stdout)
-    collected = passed + (int(failed.group(1)) if failed else 0) \
-        + (int(skipped.group(1)) if skipped else 0)
+    collected = passed + (int(skipped.group(1)) if skipped else 0)
     return collected, passed
 
 
@@ -159,6 +161,6 @@ if __name__ == "__main__":
     out = _sys.argv[1] if len(_sys.argv) > 1 else os.path.join(
         ROOT, "docs", "evidence.tex")
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
-    with open(out, "w", encoding="utf-8") as fh:
+    with open(out, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(tex_macros(evidence()))
     print("written:", out)

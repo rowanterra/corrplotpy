@@ -1,0 +1,6 @@
+# Text files have LF line endings on every system, so the generated files that
+# CI compares byte for byte are the same after a checkout on Windows.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.xlsx binary
